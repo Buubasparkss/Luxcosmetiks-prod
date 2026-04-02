@@ -1,0 +1,1608 @@
+<style>
+:root{
+  --gold:#C9A84C;--gl:#E8C97A;--gd:rgba(201,168,76,0.15);
+  --dark:#0D0D0D;--d2:#1A1A1A;--d3:#252525;--d4:#333333;
+  --text:#E8E0D0;--muted:#9A9080;
+  --border:rgba(201,168,76,0.25);--borderl:rgba(201,168,76,0.10);
+  --ok:#4CAF7D;--err:#E05A4E;--info:#5A9BE0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Jost',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden;}
+.screen{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:var(--dark);}
+.screen.off{display:none!important;}
+.lbox{background:var(--d2);border:1px solid var(--border);border-radius:16px;padding:44px 40px;width:420px;text-align:center;}
+.llogo{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--gold);letter-spacing:4px;}
+.lsub{font-size:10px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:28px;}
+.ltitle{font-family:'Cormorant Garamond',serif;font-size:18px;margin-bottom:18px;color:var(--text);}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.rbtn{padding:14px 10px;border:2px solid var(--borderl);border-radius:10px;cursor:pointer;background:var(--d3);transition:all .2s;text-align:center;}
+.rbtn:hover{border-color:var(--border);}.rbtn.sel{border-color:var(--gold);background:var(--gd);}
+.ricon{font-size:22px;margin-bottom:5px;}.rname{font-size:12px;font-weight:500;color:var(--text);}.rdesc{font-size:10px;color:var(--muted);margin-top:2px;}
+.pinw{margin-bottom:16px;}.pinw label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);display:block;margin-bottom:7px;}
+.pinw input{width:100%;background:var(--d3);border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text);font-size:20px;text-align:center;letter-spacing:10px;outline:none;font-family:'Cormorant Garamond',serif;}
+.pinw input:focus{border-color:var(--gold);}
+.lerr{color:var(--err);font-size:12px;margin-bottom:12px;display:none;}
+.dsbox{background:var(--d2);border:1px solid var(--border);border-radius:16px;padding:32px;width:700px;max-width:96vw;max-height:92vh;overflow-y:auto;}
+.dstitle{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);margin-bottom:4px;}
+.dssub{font-size:12px;color:var(--muted);margin-bottom:20px;}
+.dslist{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto;margin-bottom:16px;}
+.dsitem{padding:13px 15px;border:1px solid var(--borderl);border-radius:10px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:13px;background:var(--d3);}
+.dsitem:hover{border-color:var(--border);}.dsitem.dopen{border-color:var(--gold);background:rgba(201,168,76,.07);}
+.dsitem.dclosed{opacity:.5;cursor:not-allowed;}
+.dsnum{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--gold);min-width:88px;}
+.dsbadge{padding:3px 9px;border-radius:12px;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:1px;}
+.sto{background:rgba(76,175,125,.15);color:var(--ok);border:1px solid rgba(76,175,125,.3);}
+.stc{background:rgba(255,255,255,.04);color:var(--muted);border:1px solid rgba(255,255,255,.08);}
+.dsempty{text-align:center;padding:28px;color:var(--muted);font-size:13px;}
+.ndf{background:var(--d3);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px;}
+.ndf h4{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--gold);margin-bottom:12px;}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:275px;background:var(--d2);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;overflow-y:auto;}
+.sblogo{padding:18px 22px 12px;border-bottom:1px solid var(--border);text-align:center;flex-shrink:0;}
+.sblt{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:var(--gold);letter-spacing:3px;text-transform:uppercase;}
+.sbls{font-size:9px;color:var(--muted);letter-spacing:4px;text-transform:uppercase;margin-top:2px;}
+.urow{padding:9px 13px;border-bottom:1px solid var(--borderl);display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.ua{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gl));display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--dark);font-weight:700;flex-shrink:0;}
+.un{font-size:12px;font-weight:500;color:var(--text);}.ur{font-size:10px;color:var(--muted);}
+.lbtn{background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:13px;margin-left:auto;padding:3px;transition:color .2s;}.lbtn:hover{color:var(--err);}
+.dpill{margin:8px 13px;background:var(--gd);border:1px solid var(--border);border-radius:8px;padding:9px 12px;cursor:pointer;flex-shrink:0;}
+.dpill:hover{background:rgba(201,168,76,.12);}
+.dplbl{font-size:9px;text-transform:uppercase;letter-spacing:3px;color:var(--muted);margin-bottom:2px;display:flex;align-items:center;gap:6px;}
+.dpnum{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--gold);letter-spacing:1px;}
+.dpref{font-size:10px;color:var(--muted);margin-top:1px;}
+.dpclosed{font-size:9px;padding:2px 6px;border-radius:9px;background:rgba(224,90,78,.15);color:var(--err);border:1px solid rgba(224,90,78,.2);margin-left:auto;}
+.navsec{padding:6px 13px 3px;font-size:9px;text-transform:uppercase;letter-spacing:3px;color:var(--muted);}
+.navi{margin:1px 9px;padding:8px 11px;border-radius:6px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);border:1px solid transparent;}
+.navi:hover{background:rgba(201,168,76,.07);color:var(--text);}
+.navi.active{background:linear-gradient(135deg,rgba(201,168,76,.18),rgba(201,168,76,.08));border-color:var(--border);color:var(--gold);}
+.navi.locked{opacity:.25;cursor:not-allowed;pointer-events:none;}
+.niic{font-size:13px;width:18px;text-align:center;}
+.ninum{margin-left:auto;font-size:9px;background:rgba(201,168,76,.2);color:var(--gold);padding:2px 6px;border-radius:9px;}
+.nicnt{margin-left:auto;font-size:10px;color:var(--ok);font-weight:500;}
+.sbfoot{margin-top:auto;padding:11px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:6px;flex-shrink:0;}
+.main{margin-left:275px;min-height:100vh;display:flex;flex-direction:column;}
+.topbar{padding:12px 28px;border-bottom:1px solid var(--borderl);display:flex;align-items:center;justify-content:space-between;background:rgba(13,13,13,.9);backdrop-filter:blur(10px);position:sticky;top:0;z-index:50;}
+.topbar h1{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;letter-spacing:1px;}
+.tba{display:flex;gap:8px;align-items:center;}
+.btn{padding:7px 15px;border-radius:6px;font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:6px;}
+.btng{background:linear-gradient(135deg,var(--gold),var(--gl));color:var(--dark);}.btng:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 4px 14px rgba(201,168,76,.3);}
+.btno{background:transparent;border:1px solid var(--border);color:var(--muted);}.btno:hover{border-color:var(--gold);color:var(--gold);}
+.btnok{background:rgba(76,175,125,.15);border:1px solid rgba(76,175,125,.3);color:var(--ok);}
+.btnerr{background:rgba(224,90,78,.15);border:1px solid rgba(224,90,78,.3);color:var(--err);}
+.btni{background:rgba(90,155,224,.15);border:1px solid rgba(90,155,224,.3);color:var(--info);}
+.btndone{background:linear-gradient(135deg,#4CAF7D,#3d9e6b);color:#fff;font-weight:600;}
+.btn:disabled{opacity:.3;cursor:not-allowed;pointer-events:none;}
+.w100{width:100%;justify-content:center;}
+.content{padding:24px 28px;flex:1;}
+.page{display:none;}.page.active{display:block;}
+.cbanner{display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(224,90,78,.08);border:1px solid rgba(224,90,78,.2);border-radius:9px;margin-bottom:18px;font-size:13px;color:#e08a84;}
+.c4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+.sc{background:var(--d2);border:1px solid var(--border);border-radius:10px;padding:15px;position:relative;overflow:hidden;}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);}
+.sclbl{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:6px;}
+.scval{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--gold);}
+.scsub{font-size:11px;color:var(--muted);margin-top:3px;}
+.sec{background:var(--d2);border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.sechdr{padding:12px 18px;background:linear-gradient(135deg,rgba(201,168,76,.1),rgba(201,168,76,.03));border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px;}
+.sechdr h3{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:500;color:var(--gold);}
+.seccode{margin-left:auto;font-size:10px;color:var(--muted);letter-spacing:2px;}
+.secbody{padding:15px 18px;}
+.fr{display:grid;gap:12px;margin-bottom:12px;}.fr:last-child{margin-bottom:0;}
+.f2{grid-template-columns:1fr 1fr;}.f3{grid-template-columns:1fr 1fr 1fr;}.f4{grid-template-columns:1fr 1fr 1fr 1fr;}
+.fg{display:flex;flex-direction:column;gap:4px;}
+.fg label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);}
+.fg input,.fg select,.fg textarea{background:var(--d3);border:1px solid rgba(201,168,76,.15);border-radius:6px;padding:7px 11px;color:var(--text);font-family:'Jost',sans-serif;font-size:13px;outline:none;transition:border-color .2s;width:100%;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);background:rgba(201,168,76,.03);}
+.fg input[readonly]{cursor:default;opacity:.75;}
+.fg select option{background:var(--d3);}
+.fg textarea{resize:vertical;min-height:58px;}
+.cattabs{display:flex;border-bottom:1px solid var(--border);}
+.cattab{padding:10px 18px;cursor:pointer;font-size:12px;color:var(--muted);border-bottom:2px solid transparent;transition:all .2s;margin-bottom:-1px;}
+.cattab:hover{color:var(--text);}.cattab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.dtbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+.dtbl th{background:linear-gradient(135deg,rgba(201,168,76,.15),rgba(201,168,76,.05));padding:8px 10px;text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);border-bottom:1px solid var(--border);white-space:nowrap;}
+.dtbl td{padding:6px 10px;border-bottom:1px solid var(--borderl);vertical-align:middle;}
+.dtbl td input,.dtbl td select{background:transparent;border:1px solid transparent;padding:3px 6px;color:var(--text);font-family:'Jost',sans-serif;font-size:12px;outline:none;width:100%;border-radius:4px;transition:border-color .2s;}
+.dtbl td input:focus,.dtbl td select:focus{border-color:var(--gold);background:rgba(201,168,76,.05);}
+.dtbl tr:hover td{background:rgba(201,168,76,.02);}
+.tdnum{color:var(--muted);text-align:center;width:26px;}
+.btnadd{padding:7px 13px;background:rgba(201,168,76,.05);border:1px dashed var(--border);border-radius:6px;color:var(--muted);font-size:11px;cursor:pointer;margin-top:7px;transition:all .2s;width:100%;font-family:'Jost';letter-spacing:1px;}
+.btnadd:hover{border-color:var(--gold);color:var(--gold);}
+.btndel{background:transparent;border:none;color:var(--err);cursor:pointer;font-size:13px;padding:2px 5px;border-radius:4px;opacity:.45;transition:opacity .2s;}.btndel:hover{opacity:1;}
+/* COND TABS */
+.ctabs{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:14px;}
+.ctab{padding:7px 14px;border:1px solid var(--borderl);border-radius:7px;cursor:pointer;background:var(--d3);transition:all .2s;font-size:12px;color:var(--muted);}
+.ctab:hover{border-color:var(--border);color:var(--text);}
+.ctab.active{border-color:var(--gold);background:rgba(201,168,76,.1);color:var(--gold);font-weight:500;}
+/* INNER POSTE TABS */
+.ptabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:0;}
+.ptab{padding:9px 16px;cursor:pointer;font-size:12px;color:var(--muted);border-bottom:2px solid transparent;transition:all .2s;margin-bottom:-1px;display:flex;align-items:center;gap:6px;}
+.ptab:hover{color:var(--text);}.ptab.active{color:var(--gold);border-bottom-color:var(--gold);font-weight:500;}
+.ptab .pdone{font-size:10px;color:var(--ok);}
+.ppanel{display:none;padding:16px 0 0;}.ppanel.active{display:block;}
+.cpanel{display:none;}.cpanel.active{display:block;}
+/* DOC HEADER */
+.dochdr{display:flex;align-items:stretch;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:14px;}
+.dhlogo{padding:11px 15px;background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.04));border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;min-width:95px;}
+.dhlbig{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--gold);letter-spacing:2px;text-align:center;line-height:1.3;}
+.dhtitle{flex:1;padding:11px 15px;display:flex;align-items:center;justify-content:center;}
+.dhtitle h2{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;color:var(--text);text-align:center;text-transform:uppercase;letter-spacing:2px;}
+.dhmeta{padding:8px 12px;border-left:1px solid var(--border);background:var(--d3);font-size:11px;line-height:2.1;color:var(--muted);min-width:145px;}
+.dhmeta span{color:var(--text);}
+/* SIGNATURES */
+.sigrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;}
+.sigbox{border:1px dashed var(--border);border-radius:8px;padding:12px;}
+.sigbox label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);display:block;margin-bottom:6px;text-align:center;}
+.siginput{background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--text);font-family:'Jost';font-size:13px;width:100%;padding:4px 0;outline:none;text-align:center;}
+.siginput.locked{pointer-events:none;color:var(--muted);}
+.sigline{margin-top:24px;border-top:1px dashed var(--border);text-align:center;font-size:9px;color:var(--muted);padding-top:4px;letter-spacing:2px;}
+/* SYNTH */
+.stbl{width:100%;border-collapse:collapse;}
+.stbl th{background:rgba(201,168,76,.08);padding:8px 11px;text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);border-bottom:1px solid var(--border);}
+.stbl td{padding:8px 11px;border-bottom:1px solid var(--borderl);font-size:12.5px;}
+.stbltot td{background:rgba(201,168,76,.06);font-weight:600;color:var(--gold);}
+/* COST */
+.costs{background:var(--d3);border-radius:8px;padding:15px;font-size:13px;}
+.csr{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--borderl);}
+.csr:last-child{border-bottom:none;}
+.cstot{border-top:2px solid var(--gold);margin-top:5px;padding-top:9px;font-size:15px;}
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:11px;font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;border:1px solid;}
+.bok{color:var(--ok);border-color:rgba(76,175,125,.3);background:rgba(76,175,125,.1);}
+.bpend{color:var(--muted);border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.04);}
+.bop{color:var(--info);border-color:rgba(90,155,224,.3);background:rgba(90,155,224,.1);}
+.bchef{color:var(--gold);border-color:var(--border);background:rgba(201,168,76,.1);}
+.bstock{color:var(--ok);border-color:rgba(76,175,125,.3);background:rgba(76,175,125,.1);}
+.badmin{color:#c484e0;border-color:rgba(196,132,224,.3);background:rgba(196,132,224,.1);}
+/* MODAL */
+.modov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:997;backdrop-filter:blur(4px);}
+.modov.open{display:flex;}
+.modal{background:var(--d2);border:1px solid var(--border);border-radius:13px;width:540px;max-width:96vw;max-height:90vh;overflow-y:auto;}
+.modhdr{padding:15px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--d2);z-index:1;}
+.modhdr h3{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;color:var(--gold);}
+.modbody{padding:18px 20px;}
+.modftr{padding:12px 20px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;}
+.dst{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--borderl);font-size:12px;}
+.dst:last-child{border-bottom:none;}
+.dsts{margin-left:auto;font-size:11px;}
+.sw{color:var(--muted);}.sgo{color:var(--gold);}.sok{color:var(--ok);}.serr{color:var(--err);}
+.twrap{position:fixed;bottom:16px;right:16px;display:flex;flex-direction:column;gap:7px;z-index:9999;}
+.toast{padding:10px 14px;border-radius:8px;font-size:13px;background:var(--d2);border:1px solid var(--border);display:flex;align-items:center;gap:8px;animation:tin .3s ease;max-width:310px;}
+@keyframes tin{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+.tok{border-color:rgba(76,175,125,.4);}.terr{border-color:rgba(224,90,78,.4);}.tinfo{border-color:rgba(90,155,224,.4);}
+.catinp{background:var(--d3);border:1px solid var(--border);border-radius:6px;padding:7px 11px;color:var(--text);font-family:'Jost',sans-serif;font-size:13px;outline:none;}
+.catinp:focus{border-color:var(--gold);}
+.gold{color:var(--gold);}.muted{color:var(--muted);}
+.mt2{margin-top:8px;}.mt3{margin-top:12px;}
+.ibox{background:rgba(90,155,224,.08);border:1px solid rgba(90,155,224,.2);border-radius:8px;padding:10px 13px;font-size:12px;color:#8ab8e8;line-height:1.6;}
+.wbox{background:rgba(201,168,76,.08);border:1px solid var(--border);border-radius:8px;padding:10px 13px;font-size:12px;color:var(--gold);line-height:1.6;}
+
+/* ═══ PDF PRINT — clean report style ═══ */
+@media print{
+  .sidebar,.topbar,.tba,.btnadd,.btndel,.modov,.twrap,.screen,
+  .ctabs,.ptabs,#btnAddCond,#btnClose,#btnDrive,.cbanner,
+  .btndone,.btn{display:none!important;}
+  .main{margin-left:0!important;}
+  body{background:#fff!important;color:#000!important;font-family:'Georgia',serif;font-size:10.5pt;}
+  /* Show all cond panels */
+  .cpanel,.ppanel{display:block!important;}
+  /* Page breaks */
+  .page{display:block!important;}
+  .page+.page{page-break-before:always;}
+  .ppanel+.ppanel{page-break-before:always;}
+  /* Sections become clean bordered boxes */
+  .sec{border:1px solid #ccc!important;background:#fff!important;margin-bottom:10px!important;break-inside:avoid;}
+  .sechdr{background:#f5f0e8!important;border-bottom:1px solid #ccc!important;padding:8px 14px!important;}
+  .sechdr h3{color:#5a3e00!important;font-size:12pt!important;}
+  .secbody{padding:10px 14px!important;}
+  /* Doc header */
+  .dochdr{border:1px solid #ccc!important;background:#fff!important;margin-bottom:10px!important;}
+  .dhlogo{background:#f5f0e8!important;border-right:1px solid #ccc!important;}
+  .dhlbig{color:#5a3e00!important;font-size:13pt!important;}
+  .dhtitle h2{color:#000!important;font-size:11pt!important;}
+  .dhmeta{background:#fafaf8!important;font-size:9.5pt!important;color:#555!important;}
+  .dhmeta span{color:#000!important;}
+  /* Stats cards become simple info boxes */
+  .c4,.c3{display:grid!important;gap:6px!important;margin-bottom:10px!important;}
+  .sc{background:#fafaf8!important;border:1px solid #ccc!important;padding:10px!important;}
+  .sc::before{display:none!important;}
+  .sclbl{color:#555!important;font-size:8pt!important;}
+  .scval{color:#5a3e00!important;font-size:16pt!important;}
+  .scsub{color:#555!important;}
+  /* Form fields — show as plain text rows */
+  .fg{margin-bottom:6px!important;}
+  .fg label{color:#555!important;font-size:8pt!important;font-family:'Arial',sans-serif;}
+  .fg input,.fg select,.fg textarea{background:#fff!important;border:none!important;border-bottom:1px solid #ccc!important;border-radius:0!important;color:#000!important;font-size:10.5pt!important;padding:3px 0!important;}
+  /* Tables — clean black on white */
+  .dtbl th{background:#f5f0e8!important;color:#5a3e00!important;font-size:8pt!important;border-bottom:1px solid #aaa!important;}
+  .dtbl td{border-bottom:1px solid #ddd!important;color:#000!important;padding:5px 8px!important;}
+  .dtbl td input,.dtbl td select{border:none!important;color:#000!important;background:transparent!important;font-size:10pt!important;}
+  .dtbl tr:hover td{background:transparent!important;}
+  /* Synth table */
+  .stbl th{background:#f5f0e8!important;color:#5a3e00!important;}
+  .stbl td{color:#000!important;}
+/* v6 additions */
+.ver-tag{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:9px;color:rgba(201,168,76,0.3);letter-spacing:3px;text-transform:uppercase;z-index:50;}
+.reset-confirm{background:rgba(224,90,78,.08);border:1px solid rgba(224,90,78,.2);border-radius:8px;padding:10px 13px;font-size:12px;color:#e08a84;margin-bottom:12px;display:none;}
+</style><body>
+<div class="ver-tag">Luxcosmetiks DF · v8 · Firebase</div>
+
+<!-- LOADING -->
+<div class="screen" id="scLoading">
+  <div style="text-align:center;">
+    <div class="llogo" style="margin-bottom:12px;">Luxcosmetiks</div>
+    <div style="font-size:12px;color:var(--muted);letter-spacing:2px;">Connexion à Firebase...</div>
+    <div style="margin-top:20px;width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin:20px auto;"></div>
+  </div>
+</div>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+
+<!-- LOGIN -->
+<div class="screen off" id="scLogin">
+<div class="lbox">
+  <div class="llogo">Luxcosmetiks</div>
+  <div class="lsub">Dossiers de Fabrication · v8</div>
+  <div class="ltitle">Connexion</div>
+  <div class="pinw"><label>Adresse Email</label><input type="email" id="emailIn" placeholder="prenom@luxcosmetiks.com" onkeyup="if(event.key==='Enter')$('passIn').focus()"></div>
+  <div class="pinw"><label>Mot de Passe</label><input type="password" id="passIn" placeholder="••••••••" onkeyup="if(event.key==='Enter')doLogin()"></div>
+  <div class="lerr" id="loginErr"></div>
+  <div class="lsync" id="loginSync">⏳ Connexion en cours...</div>
+  <button class="btn btng w100" onclick="doLogin()" id="loginBtn">Connexion →</button>
+  <div style="margin-top:14px;font-size:11px;color:var(--muted);">Contactez l'administrateur si vous n'avez pas encore de compte.</div>
+</div>
+</div>
+
+<!-- DOSSIER SELECTOR -->
+<div class="screen off" id="scDossier">
+<div class="dsbox">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+    <div class="dstitle">Dossiers de Fabrication</div>
+    <div class="rt-indicator"><span class="sync-dot" id="syncDot"></span><span id="syncLabel">Synchronisé</span></div>
+  </div>
+  <div class="dssub" id="dsSub">Sélectionnez un dossier.</div>
+  <div class="ndf" id="adminNdf" style="display:none;">
+    <h4>➕ Nouveau Dossier de Fabrication</h4>
+    <div class="fr f3">
+      <div class="fg"><label>Référence EDP</label><select id="newRef"><option value="">-- Choisir --</option></select></div>
+      <div class="fg"><label>Quantité Vrac (L)</label><input type="number" id="newVrac" placeholder="ex: 10" step="0.1"></div>
+      <div class="fg"><label>Responsable Production</label><input type="text" id="newResp" placeholder="Nom..."></div>
+    </div>
+    <div id="ndfErr" style="color:var(--err);font-size:12px;margin-bottom:8px;display:none;"></div>
+    <button class="btn btng" onclick="createDossier()">✦ Créer le dossier</button>
+  </div>
+  <div class="dslist" id="dsList"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+    <button class="btn btno" onclick="doLogout()">← Déconnexion</button>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btno" id="btnCatSel" style="display:none;" onclick="goCatalogue()">📚 Catalogue</button>
+      <button class="btn btno" id="btnUsersSel" style="display:none;" onclick="openMod('modUsers')">👥 Utilisateurs</button>
+      <button class="btn btno" id="btnSettSel" style="display:none;" onclick="openMod('modSettings')">⚙️ Paramètres</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sblogo"><div class="sblt">Luxcosmetiks</div><div class="sbls">Dossier de Fabrication</div></div>
+  <div class="urow">
+    <div class="ua" id="ua">?</div>
+    <div><div class="un" id="un">—</div><div class="ur" id="ur">—</div></div>
+    <button class="lbtn" onclick="doLogout()" title="Déconnexion">⏏</button>
+  </div>
+  <div class="dpill" onclick="showDS()">
+    <div class="dplbl">Dossier actif <span class="dpclosed" id="dpClosed" style="display:none;">CLÔTURÉ</span></div>
+    <div class="dpnum" id="dpNum">—</div>
+    <div class="dpref" id="dpRef">—</div>
+    <div class="dpref" id="dpLot" style="color:var(--text);"></div>
+  </div>
+  <div class="navsec">Navigation</div>
+  <div class="navi active" id="nav-dash" onclick="navTo('dash',this)"><span class="niic">🏠</span>Tableau de Bord</div>
+  <div class="navsec">Documents</div>
+  <div class="navi" id="nav-bc" onclick="navTo('bc',this)"><span class="niic">📦</span>Art. Conditionnement<span class="ninum">1</span></div>
+  <div class="navi" id="nav-bv" onclick="navTo('bv',this)"><span class="niic">🧪</span>Transfert Vrac<span class="ninum">2</span></div>
+  <div class="navi" id="nav-cp" onclick="navTo('cp',this)"><span class="niic">🏭</span>Cartes Postes<span class="ninum">3</span></div>
+  <div class="navi" id="nav-fc" onclick="navTo('fc',this)"><span class="niic">📋</span>Conditionnements<span class="nicnt" id="niCC"></span><span class="ninum">4</span></div>
+  <div class="navi" id="nav-cout" onclick="navTo('cout',this)"><span class="niic">💰</span>Coût Production<span class="ninum">5</span></div>
+  <div class="navi" id="nav-synth" onclick="navTo('synth',this)"><span class="niic">📊</span>Synthèse Dossier</div>
+  <div class="navi" id="nav-signer" onclick="navTo('signer',this)"><span class="niic">✍️</span>À Signer<span class="nicnt nicnt-err" id="niSignerCnt"></span></div>
+  <div class="navi" id="nav-cat" onclick="navTo('cat',this)" style="display:none;"><span class="niic">📚</span>Catalogue</div>
+  <div class="sbfoot">
+    <button class="btn btng w100" id="btnDrive" onclick="openDriveMod()">☁️ Sauvegarder Drive</button>
+    <button class="btn btnerr w100" id="btnClose" style="display:none;" onclick="openMod('modClose')">🔒 Clôturer le Dossier</button>
+    <button class="btn btno w100" onclick="generatePDF()">📄 Générer PDF</button>
+    <button class="btn btno w100" onclick="window.print()">🖨️ Imprimer</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+<div class="topbar">
+  <h1 id="pgTitle">Tableau de Bord</h1>
+  <div class="tba">
+    <div class="rt-indicator"><span class="sync-dot" id="syncDot2"></span><span id="syncLabel2" style="font-size:11px;">En ligne</span></div>
+    <span id="roleTag"></span>
+    <button class="btn btno" onclick="saveDossier()">💾 Enregistrer</button>
+  </div>
+</div>
+<div class="content">
+<div class="cbanner" id="cbanner" style="display:none;"><span style="font-size:20px;">🔒</span><span>Ce dossier est <strong>clôturé</strong> — lecture seule.</span></div>
+
+<!-- DASHBOARD -->
+<div class="page active" id="page-dash">
+  <div class="c4">
+    <div class="sc"><div class="sclbl">Dossier N°</div><div class="scval" id="dcNum" style="font-size:17px;margin-top:4px;">—</div><div class="scsub" id="dcStatut">—</div></div>
+    <div class="sc"><div class="sclbl">Référence EDP</div><div class="scval" id="dcRef" style="font-size:16px;margin-top:4px;">—</div><div class="scsub" id="dcLot">—</div></div>
+    <div class="sc"><div class="sclbl">Conditionnements</div><div class="scval" id="dcNCond">0</div><div class="scsub">formats</div></div>
+    <div class="sc"><div class="sclbl">Vrac Disponible</div><div class="scval" id="dcVrac">—</div><div class="scsub">litres</div></div>
+  </div>
+  <div class="sec" style="margin-bottom:14px;">
+    <div class="sechdr"><h3>⚙️ Informations Générales</h3></div>
+    <div class="secbody">
+      <div class="fr f3">
+        <div class="fg"><label>N° Dossier</label><input type="text" id="fNum" readonly style="color:var(--gold);"></div>
+        <div class="fg"><label>Référence EDP</label><input type="text" id="fRef" readonly style="color:var(--gold);"></div>
+        <div class="fg"><label>N° Lot</label><input type="text" id="fLot" readonly style="color:var(--gold);"></div>
+      </div>
+      <div class="fr f3">
+        <div class="fg"><label>Date de Fabrication</label><input type="date" id="fDate" oninput="onDateChg(this.value)"></div>
+        <div class="fg"><label>Quantité Vrac (L)</label><input type="number" id="fVrac" step="0.1" oninput="onVracChg(this.value)"></div>
+        <div class="fg"><label>Responsable Production</label><input type="text" id="fResp"></div>
+      </div>
+      <div class="fr f2">
+        <div class="fg"><label>Statut</label><select id="fStatut"><option>En cours</option><option>Complété</option><option>Validé</option></select></div>
+        <div class="fg"><label>Observations</label><input type="text" id="fObs"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec"><div class="sechdr"><h3>📊 Progression du Dossier</h3></div><div class="secbody"><div id="progList"></div></div></div>
+</div>
+
+<!-- BC -->
+<div class="page" id="page-bc">
+  <div class="dochdr">
+    <div class="dhlogo"><div class="dhlbig">Luxcos-<br>metiks</div></div>
+    <div class="dhtitle"><h2>Bordereaux de Demande<br>Articles de Conditionnement</h2></div>
+    <div class="dhmeta">Code : <span>FO-BC-001</span><br>Dossier : <span id="bcDNum">—</span><br>Date : <span id="bcDDate">—</span></div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+    <div class="ctabs" id="bcTabs"></div>
+    <span style="font-size:11px;color:var(--muted);">1 bordereau par conditionnement</span>
+  </div>
+  <div id="bcPanels"></div>
+</div>
+
+<!-- BV -->
+<div class="page" id="page-bv">
+  <div class="dochdr">
+    <div class="dhlogo"><div class="dhlbig">Luxcos-<br>metiks</div></div>
+    <div class="dhtitle"><h2>Bordereau de Transfert<br>Produit en Vrac</h2></div>
+    <div class="dhmeta">Code : <span>FO-BT-002</span><br>Dossier : <span id="bvDNum">—</span><br>Date : <span id="bvDDate">—</span></div>
+  </div>
+  <div class="sec"><div class="sechdr"><h3>Informations du Transfert</h3></div><div class="secbody">
+    <div class="fr f3">
+      <div class="fg"><label>Date</label><input type="date" id="bvDate"></div>
+      <div class="fg"><label>N° OF</label><input type="text" id="bvOf"></div>
+      <div class="fg"><label>Heure</label><input type="time" id="bvHeure"></div>
+    </div>
+    <div class="fr f3">
+      <div class="fg"><label>Référence EDP</label><input type="text" id="bvRef" readonly style="color:var(--gold);"></div>
+      <div class="fg"><label>N° Lot Vrac</label><input type="text" id="bvLot" readonly style="color:var(--gold);"></div>
+      <div class="fg"><label>N° Contenant</label><input type="text" id="bvCuve" placeholder="CV-001"></div>
+    </div>
+    <div class="fr f2">
+      <div class="fg"><label>Zone d'Origine</label><input type="text" id="bvOrigine"></div>
+      <div class="fg"><label>Zone de Destination</label><input type="text" id="bvDest"></div>
+    </div>
+  </div></div>
+  <div class="sec"><div class="sechdr"><h3>Quantités</h3></div><div class="secbody">
+    <div class="fr f4">
+      <div class="fg"><label>Qté Prévue</label><input type="number" id="bvQprev" step="0.001" oninput="calcEcart()"></div>
+      <div class="fg"><label>Qté Réelle</label><input type="number" id="bvQreel" step="0.001" oninput="calcEcart()"></div>
+      <div class="fg"><label>Unité</label><select id="bvUm"><option>Litre (L)</option><option>Kg</option><option>g</option></select></div>
+      <div class="fg"><label>Écart</label><input type="text" id="bvEcart" readonly style="color:var(--gold);"></div>
+    </div>
+    <div class="fr f3">
+      <div class="fg"><label>Température (°C)</label><input type="number" id="bvTemp" step="0.1"></div>
+      <div class="fg"><label>Densité</label><input type="number" id="bvDens" step="0.001"></div>
+      <div class="fg"><label>Date Péremption</label><input type="date" id="bvPerem"></div>
+    </div>
+  </div></div>
+  <div class="sec"><div class="sechdr"><h3>Contrôle Qualité</h3></div><div class="secbody">
+    <div class="fr f2">
+      <div class="fg"><label>Aspect Visuel</label><select id="bvAspect"><option value="">Sélectionner...</option><option>Conforme</option><option>Non Conforme</option><option>À vérifier</option></select></div>
+      <div class="fg"><label>Odeur</label><select id="bvOdeur"><option value="">Sélectionner...</option><option>Conforme</option><option>Non Conforme</option><option>À vérifier</option></select></div>
+    </div>
+    <div class="fg mt2"><label>Observations</label><textarea id="bvObs"></textarea></div>
+  </div></div>
+  <div class="sec"><div class="sechdr"><h3>Statut & Signatures</h3></div><div class="secbody">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <span class="bdg bpend" id="bvBadge">Non terminé</span>
+      <button class="btn btndone" id="bvDoneBtn" onclick="markBVDone()">✓ Marquer Terminé</button>
+    </div>
+    <div class="sigrow">
+      <div class="sigbox"><label>Expéditeur (Chef d'Atelier)</label><input type="text" class="siginput" id="sigBvChef"><div class="sigline">SIGNATURE</div></div>
+      <div class="sigbox"><label>Réceptionnaire (Resp. Stock)</label><input type="text" class="siginput" id="sigBvStock"><div class="sigline">SIGNATURE</div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- CP -->
+<div class="page" id="page-cp">
+  <div class="dochdr">
+    <div class="dhlogo"><div class="dhlbig">Luxcos-<br>metiks</div></div>
+    <div class="dhtitle"><h2>Cartes Postes Parfumerie</h2></div>
+    <div class="dhmeta">Code : <span>FO-SMQ-030</span><br>Dossier : <span id="cpDNum">—</span></div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+    <div class="ctabs" id="cpCondTabs"></div>
+    <span style="font-size:11px;color:var(--muted);">3 cartes indépendantes par conditionnement</span>
+  </div>
+  <div id="cpCondPanels"></div>
+</div>
+
+<!-- FC -->
+<div class="page" id="page-fc">
+  <div class="dochdr">
+    <div class="dhlogo"><div class="dhlbig">Luxcos-<br>metiks</div></div>
+    <div class="dhtitle"><h2>Fiches de Conditionnement</h2></div>
+    <div class="dhmeta">Code : <span>FO-FC-004</span><br>Dossier : <span id="fcDNum">—</span><br>Nombre : <span id="fcNCond">0</span></div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+    <div class="ctabs" id="fcTabs"></div>
+    <button class="btn btni" id="btnAddCond" onclick="addCond()">+ Nouveau Format</button>
+  </div>
+  <div id="fcPanels"></div>
+</div>
+
+<!-- COUT -->
+<div class="page" id="page-cout">
+  <div class="dochdr">
+    <div class="dhlogo"><div class="dhlbig">Luxcos-<br>metiks</div></div>
+    <div class="dhtitle"><h2>Fiche de Coût de Production</h2></div>
+    <div class="dhmeta">Code : <span>FO-CP-005</span><br>Dossier : <span id="coutDNum">—</span><br>Date : <span id="coutDDate">—</span></div>
+  </div>
+  <div class="sec"><div class="sechdr"><h3>Identification</h3></div><div class="secbody">
+    <div class="fr f3">
+      <div class="fg"><label>Référence EDP</label><input type="text" id="coutRef" readonly style="color:var(--gold);"></div>
+      <div class="fg"><label>N° Lot</label><input type="text" id="coutLot" readonly style="color:var(--gold);"></div>
+      <div class="fg"><label>Qté Totale Produite</label><input type="number" id="coutQte" oninput="calcCout()"></div>
+    </div>
+  </div></div>
+  <div class="sec"><div class="sechdr"><h3>I. Matières Premières</h3></div><div class="secbody">
+    <table class="dtbl"><thead><tr><th>#</th><th>Référence</th><th>Désignation</th><th>U/M</th><th>Qté</th><th>PU (GNF)</th><th>Montant (GNF)</th><th></th></tr></thead><tbody id="coutMpTbody"></tbody></table>
+    <button class="btnadd" onclick="addCoutRow('coutMpTbody')">+ Ajouter</button>
+    <div style="text-align:right;margin-top:8px;font-size:13px;">Sous-total MP : <strong class="gold" id="coutMpTot">0 GNF</strong></div>
+  </div></div>
+  <div class="sec"><div class="sechdr"><h3>II. Articles de Conditionnement</h3></div><div class="secbody">
+    <table class="dtbl"><thead><tr><th>#</th><th>Référence</th><th>Désignation</th><th>U/M</th><th>Qté</th><th>PU (GNF)</th><th>Montant (GNF)</th><th></th></tr></thead><tbody id="coutAcTbody"></tbody></table>
+    <button class="btnadd" onclick="addCoutRow('coutAcTbody')">+ Ajouter</button>
+    <div style="text-align:right;margin-top:8px;font-size:13px;">Sous-total AC : <strong class="gold" id="coutAcTot">0 GNF</strong></div>
+  </div></div>
+  <div class="sec"><div class="sechdr"><h3>III. Main d'Oeuvre</h3></div><div class="secbody">
+    <table class="dtbl"><thead><tr><th>#</th><th>Poste</th><th>Opérateur</th><th>Heures</th><th>Taux/h (GNF)</th><th>Montant (GNF)</th><th></th></tr></thead><tbody id="coutMoTbody"></tbody></table>
+    <button class="btnadd" onclick="addMORow()">+ Ajouter</button>
+    <div style="text-align:right;margin-top:8px;font-size:13px;">Sous-total MO : <strong class="gold" id="coutMoTot">0 GNF</strong></div>
+  </div></div>
+  <div class="sec"><div class="sechdr"><h3>Synthèse</h3></div><div class="secbody">
+    <div class="costs">
+      <div class="csr"><span>Matières Premières</span><strong class="gold" id="csMp">0 GNF</strong></div>
+      <div class="csr"><span>Articles Conditionnement</span><strong class="gold" id="csAc">0 GNF</strong></div>
+      <div class="csr"><span>Main d'Oeuvre</span><strong class="gold" id="csMo">0 GNF</strong></div>
+      <div class="csr"><span>Charges Indirectes (<input type="number" id="chargesPct" value="15" min="0" max="100" style="width:42px;background:var(--d4);border:1px solid var(--border);border-radius:4px;padding:1px 4px;color:var(--gold);font-size:12px;text-align:center;" oninput="calcCout()"> %)</span><strong class="gold" id="csCh">0 GNF</strong></div>
+      <div class="csr cstot"><strong>COÛT TOTAL</strong><strong class="gold" id="csTot">0 GNF</strong></div>
+      <div class="csr" style="font-size:12px;color:var(--muted);"><span>Coût Unitaire</span><strong class="gold" id="csUnit">0 GNF</strong></div>
+    </div>
+  </div></div>
+  <div class="sec"><div class="sechdr"><h3>Signatures</h3></div><div class="secbody">
+    <div class="sigrow">
+      <div class="sigbox"><label>Responsable Production</label><input type="text" class="siginput" id="sigCoutResp"><div class="sigline">SIGNATURE</div></div>
+      <div class="sigbox"><label>Direction / Finance</label><input type="text" class="siginput" id="sigCoutDir"><div class="sigline">SIGNATURE</div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- SYNTH -->
+<div class="page" id="page-synth">
+  <div class="sec" style="margin-bottom:14px;">
+    <div class="sechdr"><h3>📊 Synthèse Globale du Dossier</h3><span class="seccode" id="synthDNum">—</span></div>
+    <div class="secbody">
+      <div class="c3" style="margin-bottom:0;">
+        <div class="sc"><div class="sclbl">Total Produit</div><div class="scval" id="sQtot">0</div><div class="scsub">unités</div></div>
+        <div class="sc"><div class="sclbl">Total Rejeté</div><div class="scval" id="sRjt" style="color:var(--err);">0</div><div class="scsub">unités</div></div>
+        <div class="sc"><div class="sclbl">Rendement Global</div><div class="scval" id="sRdt">—</div><div class="scsub">taux</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec"><div class="sechdr"><h3>Détail par Conditionnement</h3></div><div class="secbody">
+    <table class="stbl">
+      <thead><tr><th>#</th><th>Format</th><th>N° Lot PF</th><th>Planifié</th><th>Produit</th><th>Rejeté</th><th>Rendement</th><th>Péremption</th><th>Bordereau</th><th>Cartes Postes</th></tr></thead>
+      <tbody id="synthBody"></tbody>
+      <tfoot><tr class="stbltot"><td colspan="3">TOTAL</td><td id="sPlan">0</td><td id="sProd">0</td><td id="sRej">0</td><td id="sRdtT">—</td><td colspan="3"></td></tr></tfoot>
+    </table>
+    <div id="synthEmpty" style="display:none;text-align:center;padding:24px;color:var(--muted);">Aucun conditionnement.</div>
+  </div></div>
+</div>
+
+<!-- À SIGNER -->
+<div class="page" id="page-signer">
+  <div class="sec">
+    <div class="sechdr"><h3>✍️ Documents en Attente de Signature</h3><span class="seccode" id="signerRoleInfo">—</span></div>
+    <div class="secbody"><div id="signerList"></div></div>
+  </div>
+</div>
+
+<!-- CATALOGUE -->
+<div class="page" id="page-cat">
+  <div class="sec">
+    <div class="sechdr"><h3>📚 Catalogue — Références & Articles</h3></div>
+    <div class="secbody" style="padding:0;">
+      <div class="cattabs">
+        <div class="cattab active" onclick="switchCatTab('edp',this)">💧 Eaux de Parfum (EDP)</div>
+        <div class="cattab" onclick="switchCatTab('art',this)">📦 Articles de Conditionnement</div>
+      </div>
+      <div id="catEdp" style="padding:16px 18px;">
+        <div class="ibox" style="margin-bottom:14px;">Références EDP utilisées pour créer les dossiers. N° lot généré automatiquement.</div>
+        <div style="overflow-x:auto;"><table class="dtbl" style="margin-bottom:12px;"><thead><tr><th>Code</th><th>Désignation EDP</th><th>Dossiers</th><th></th></tr></thead><tbody id="edpTbody"></tbody></table></div>
+        <div class="sec" style="background:var(--d3);margin-bottom:0;">
+          <div class="sechdr"><h3 style="font-size:13px;">+ Ajouter une référence EDP</h3></div>
+          <div class="secbody">
+            <div class="fr f2">
+              <div class="fg"><label>Code</label><input type="text" id="newEdpCode" placeholder="ex: S8" oninput="this.value=this.value.toUpperCase()"></div>
+              <div class="fg"><label>Désignation</label><input type="text" id="newEdpLabel" placeholder="ex: Eau de Parfum Vert"></div>
+            </div>
+            <button class="btn btng" onclick="addEdp()" style="margin-top:4px;">+ Ajouter EDP</button>
+          </div>
+        </div>
+      </div>
+      <div id="catArt" style="padding:16px 18px;display:none;">
+        <div class="ibox" style="margin-bottom:14px;">Saisir la référence dans un bordereau ou carte poste → désignation et U/M auto-remplis.</div>
+        <div style="overflow-x:auto;"><table class="dtbl" style="margin-bottom:12px;"><thead><tr><th>Référence</th><th>Désignation</th><th>U/M</th><th>Catégorie</th><th></th></tr></thead><tbody id="artTbody"></tbody></table></div>
+        <div class="sec" style="background:var(--d3);margin-bottom:0;">
+          <div class="sechdr"><h3 style="font-size:13px;">+ Ajouter un article</h3></div>
+          <div class="secbody">
+            <div class="fr f2">
+              <div class="fg"><label>Référence</label><input type="text" id="newArtRef" placeholder="ex: FL-50G"></div>
+              <div class="fg"><label>Désignation</label><input type="text" id="newArtLabel" placeholder="ex: Flacon verre 50ml doré"></div>
+            </div>
+            <div class="fr f2">
+              <div class="fg"><label>Unité de Mesure (U/M)</label><input type="text" id="newArtUm" placeholder="ex: Pce, Kg, L..."></div>
+              <div class="fg"><label>Catégorie</label><select id="newArtCat"><option>Flacon</option><option>Spray / Pompe</option><option>Bille Roll-on</option><option>Capuchon</option><option>Étiquette</option><option>Boîte / Suremballage</option><option>Autre</option></select></div>
+            </div>
+            <button class="btn btng" onclick="addArticle()" style="margin-top:4px;">+ Ajouter Article</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div></div>
+<!-- MODALS -->
+<div class="modov" id="modClose">
+<div class="modal">
+  <div class="modhdr"><h3>🔒 Clôturer le Dossier</h3><button class="btn btno" style="padding:5px 9px;" onclick="closeMod('modClose')">✕</button></div>
+  <div class="modbody">
+    <div class="wbox" style="margin-bottom:14px;">⚠️ Action <strong>irréversible</strong>. Le dossier passera en lecture seule. Une sauvegarde Drive sera déclenchée automatiquement.</div>
+    <div class="fg" style="margin-bottom:12px;"><label>Motif de Clôture</label><textarea id="closeMotif" placeholder="Fabrication terminée..."></textarea></div>
+    <div class="fg" id="closeTokenWrap"><label>Token Google Drive</label><input type="password" id="closeToken" placeholder="Bearer token..."></div>
+    <div class="ibox mt2" id="closeTokenNote" style="display:none;">✅ Token Drive configuré dans les paramètres.</div>
+    <div id="closeStepsWrap" style="display:none;margin-top:14px;border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+      <div style="padding:7px 12px;background:rgba(201,168,76,.08);border-bottom:1px solid var(--border);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);">Sauvegarde Drive</div>
+      <div style="padding:7px 12px;">
+        <div class="dst"><span>📁</span><span>Dossier Drive</span><span class="dsts sw" id="cdst-1">—</span></div>
+        <div class="dst"><span>📦</span><span>Bordereaux Articles</span><span class="dsts sw" id="cdst-2">—</span></div>
+        <div class="dst"><span>🧪</span><span>Bordereau Vrac</span><span class="dsts sw" id="cdst-3">—</span></div>
+        <div class="dst"><span>🏭</span><span>Cartes Postes</span><span class="dsts sw" id="cdst-4">—</span></div>
+        <div class="dst"><span>📋</span><span>Conditionnements</span><span class="dsts sw" id="cdst-5">—</span></div>
+        <div class="dst"><span>💰</span><span>Coût Production</span><span class="dsts sw" id="cdst-6">—</span></div>
+        <div class="dst"><span>📊</span><span>JSON Complet</span><span class="dsts sw" id="cdst-7">—</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="modftr">
+    <button class="btn btno" id="closeCancelBtn" onclick="closeMod('modClose')">Annuler</button>
+    <button class="btn btnerr" id="closeConfirmBtn" onclick="doCloture()">🔒 Confirmer & Sauvegarder</button>
+  </div>
+</div></div>
+
+<div class="modov" id="modDrive">
+<div class="modal">
+  <div class="modhdr"><h3>☁️ Sauvegarde Google Drive</h3><button class="btn btno" style="padding:5px 9px;" onclick="closeMod('modDrive')">✕</button></div>
+  <div class="modbody">
+    <div class="wbox" style="margin-bottom:12px;">📁 Un dossier <strong id="driveFolderNm">—</strong> sera créé sur Drive avec tous les documents.</div>
+    <div class="fg" style="margin-bottom:10px;"><label>Bearer Token OAuth2</label><input type="password" id="driveToken" placeholder="ya29..."></div>
+    <div class="fg" style="margin-bottom:14px;"><label>ID Dossier Parent Drive (optionnel)</label><input type="text" id="driveParent"></div>
+    <div id="driveStepsWrap" style="display:none;border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+      <div style="padding:7px 12px;background:rgba(201,168,76,.08);border-bottom:1px solid var(--border);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);">Progression</div>
+      <div style="padding:7px 12px;">
+        <div class="dst"><span>📁</span><span>Création du dossier</span><span class="dsts sw" id="dst-1">—</span></div>
+        <div class="dst"><span>📦</span><span>Bordereaux Articles</span><span class="dsts sw" id="dst-2">—</span></div>
+        <div class="dst"><span>🧪</span><span>Bordereau Vrac</span><span class="dsts sw" id="dst-3">—</span></div>
+        <div class="dst"><span>🏭</span><span>Cartes Postes</span><span class="dsts sw" id="dst-4">—</span></div>
+        <div class="dst"><span>📋</span><span>Conditionnements</span><span class="dsts sw" id="dst-5">—</span></div>
+        <div class="dst"><span>💰</span><span>Coût Production</span><span class="dsts sw" id="dst-6">—</span></div>
+        <div class="dst"><span>📊</span><span>Synthèse JSON</span><span class="dsts sw" id="dst-7">—</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="modftr">
+    <button class="btn btno" id="driveCancelBtn" onclick="closeMod('modDrive')">Annuler</button>
+    <button class="btn btnok" id="driveGoBtn" onclick="execDriveSave()">☁️ Démarrer</button>
+  </div>
+</div></div>
+
+<div class="modov" id="modSettings">
+<div class="modal">
+  <div class="modhdr"><h3>⚙️ Paramètres Administrateur</h3><button class="btn btno" style="padding:5px 9px;" onclick="closeMod('modSettings')">✕</button></div>
+  <div class="modbody">
+    <div class="fg" style="margin-bottom:14px;"><label>Token Google Drive Permanent</label><input type="password" id="permToken" placeholder="ya29..."><div style="font-size:11px;color:var(--muted);margin-top:4px;">Utilisé automatiquement à chaque clôture de dossier.</div></div>
+    <div class="fg" style="margin-bottom:20px;"><label>ID Dossier Drive Permanent</label><input type="text" id="permFolder" placeholder="ID dossier Luxcosmetiks sur Drive"></div>
+    <div class="divhr"></div>
+    <div style="margin-top:16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:10px;">Zone Danger</div>
+      <div class="reset-confirm" id="resetConfirmBox">⚠️ Cette action effacera <strong>toutes les données</strong> de l\'application (dossiers, catalogue, paramètres). Cette action est irréversible.</div>
+      <button class="btn btnerr" onclick="confirmReset()">🗑️ Réinitialiser l'application</button>
+    </div>
+  </div>
+  <div class="modftr"><button class="btn btno" onclick="closeMod('modSettings')">Annuler</button><button class="btn btng" onclick="saveSettings()">💾 Sauvegarder</button></div>
+</div></div>
+
+<div class="twrap" id="toasts"></div>
+<script>
+// ═══════════════════════════════════════════════════════
+// ⚙️ CONFIGURATION FIREBASE — À REMPLACER PAR VOS CLÉS
+// ═══════════════════════════════════════════════════════
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCNUW0497jAfBmBVN6rIv09Gx7cfUjtA3Q",
+  authDomain: "luxcosmetiks-dossier.firebaseapp.com",
+  projectId: "luxcosmetiks-dossier",
+  storageBucket: "luxcosmetiks-dossier.firebasestorage.app",
+  messagingSenderId: "378514740341",
+  appId: "1:378514740341:web:fb9ba64d42f1128aeb543c",
+  measurementId: "G-NBRJD78XEF"
+};
+// ═══════════════════════════════════════════════════════
+
+// Init Firebase
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// Constants
+const ROLE_ACCESS = {
+  operateur: ['cp','signer'],
+  chef: ['dash','bc','bv','cp','fc','cout','synth','signer'],
+  stock: ['bc','bv','signer'],
+  admin: ['dash','bc','bv','cp','fc','cout','synth','cat','signer']
+};
+const ROLE_INFO = {
+  operateur: {label:'Opérateur', icon:'🏭', badge:'bop'},
+  chef: {label:"Chef d'Atelier", icon:'👷', badge:'bchef'},
+  stock: {label:'Resp. Stock', icon:'📦', badge:'bstock'},
+  admin: {label:'Administrateur', icon:'🔐', badge:'badmin'}
+};
+const POSTES = [
+  {key:'remplissage', icon:'🚰', label:'Remplissage'},
+  {key:'sertissage', icon:'🔩', label:'Sertissage'},
+  {key:'emballage', icon:'📫', label:'Mise en Emballage'}
+];
+const FORMATS = ['5ml','6ml','10ml','50ml','100ml'];
+
+// ─── APP STATE ───
+let currentUser = null;
+let currentRole = null;
+let currentUserName = '';
+let dossier = null;
+let allDossiers = [];
+let catalogue = {edp: [], articles: []};
+let appSettings = {driveToken: '', driveFolder: ''};
+let activeCond = 0;
+
+// Firestore listeners
+let unsubDossiers = null;
+let unsubCatalogue = null;
+
+// ─── UTILS ───
+const $ = id => document.getElementById(id);
+function txt(id,v){const e=$(id);if(e)e.textContent=v??'';}
+function setv(id,v){const e=$(id);if(e)e.value=v??'';}
+function gv(id){const e=$(id);return e?e.value:'';}
+function esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function fmt(d){return d?new Date(d+'T00:00:00').toLocaleDateString('fr-FR'):'—';}
+function today(){return new Date().toISOString().split('T')[0];}
+function gnf(n){return Math.round(n||0).toLocaleString('fr-FR');}
+function getYY(){return String(new Date().getFullYear()).slice(-2);}
+function edpLabel(code){const e=catalogue.edp.find(x=>x.code===code);return e?e.label:code;}
+function artInfo(ref){if(!ref)return null;return catalogue.articles.find(a=>a.ref.toUpperCase()===ref.trim().toUpperCase())||null;}
+function emptyMsg(msg){return '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7;">'+msg+'</div>';}
+function mkInput(type,val,ph,ro){const i=document.createElement('input');i.type=type;i.value=val||'';i.placeholder=ph||'';if(ro)i.readOnly=true;return i;}
+function newPosteData(){return {done:false,date:'',debut:'',fin:'',machine:'',of:'',operateur:'',qprev:'',qreel:'',obs:'',sigOp:'',sigChef:'',rows:[],arrRows:[]};}
+function newCondData(){return {id:Date.now(),format:'',lotPF:'',date:'',peremption:'',planifie:'',produit:'',rejete:'',rendement:'',done:false,etiquettes:'Conforme',emballage:'Conforme',conclusion:'',sigResp:'',sigQualite:'',bc:{done:false,rows:[]},cp:{remplissage:newPosteData(),sertissage:newPosteData(),emballage:newPosteData()}};}
+
+function toast(msg,type='ok'){
+  const c=$('toasts');if(!c)return;
+  const t=document.createElement('div');t.className='toast t'+type;t.textContent=msg;c.appendChild(t);
+  setTimeout(()=>t.remove(),4500);
+}
+function openMod(id){const e=$(id);if(e)e.classList.add('open');}
+function closeMod(id){const e=$(id);if(e)e.classList.remove('open');}
+function showSc(id){const e=$(id);if(e)e.classList.remove('off');}
+function hideSc(id){const e=$(id);if(e)e.classList.add('off');}
+function showDS(){hideSc('scDossier');showSc('scDossier');renderDossierSelector();}
+
+function setOnline(online){
+  const dots=[$(  'syncDot'),$('syncDot2')];const lbls=[$('syncLabel'),$('syncLabel2')];
+  dots.forEach(d=>{if(d){if(online)d.classList.remove('sync-offline');else d.classList.add('sync-offline');}});
+  lbls.forEach(l=>{if(l)l.textContent=online?'Synchronisé':'Hors ligne';});
+}
+
+// ─── AUTH ───
+auth.onAuthStateChanged(async user => {
+  if(user){
+    currentUser = user;
+    try {
+      const userDoc = await db.collection('users').doc(user.uid).get();
+      if(userDoc.exists){
+        const data = userDoc.data();
+        currentRole = data.role;
+        currentUserName = data.name || user.email;
+        onLoginSuccess();
+      } else {
+        // User exists in Auth but not in Firestore — create basic profile
+        await db.collection('users').doc(user.uid).set({email:user.email,name:user.email,role:'operateur',createdAt:new Date().toISOString()});
+        currentRole = 'operateur';
+        currentUserName = user.email;
+        onLoginSuccess();
+      }
+    } catch(e) {
+      toast('Erreur de chargement du profil: '+e.message,'err');
+      hideSc('scLoading');showSc('scLogin');
+    }
+  } else {
+    currentUser = null; currentRole = null; dossier = null;
+    stopListeners();
+    hideSc('scLoading');hideSc('scDossier');
+    showSc('scLogin');
+  }
+});
+
+function onLoginSuccess(){
+  hideSc('scLoading');hideSc('scLogin');
+  setUserUI();
+  startListeners();
+  loadSettings();
+  showSc('scDossier');
+}
+
+async function doLogin(){
+  const email = gv('emailIn').trim();
+  const pass = gv('passIn');
+  if(!email||!pass){toast('Email et mot de passe requis','err');return;}
+  $('loginBtn').disabled=true;
+  $('loginSync').style.display='block';
+  $('loginErr').style.display='none';
+  try {
+    await auth.signInWithEmailAndPassword(email, pass);
+    // onAuthStateChanged handles the rest
+  } catch(e) {
+    const msgs = {
+      'auth/user-not-found': 'Aucun compte avec cet email.',
+      'auth/wrong-password': 'Mot de passe incorrect.',
+      'auth/invalid-email': 'Email invalide.',
+      'auth/too-many-requests': 'Trop de tentatives. Réessayez plus tard.',
+      'auth/network-request-failed': 'Erreur réseau. Vérifiez votre connexion.'
+    };
+    $('loginErr').textContent = msgs[e.code] || e.message;
+    $('loginErr').style.display='block';
+    $('loginSync').style.display='none';
+    $('loginBtn').disabled=false;
+  }
+}
+
+function doLogout(){auth.signOut();}
+
+function setUserUI(){
+  const i = ROLE_INFO[currentRole]||{label:'Utilisateur',icon:'👤',badge:'bop'};
+  const initial = currentUserName ? currentUserName[0].toUpperCase() : '?';
+  $('ua').textContent=initial; $('un').textContent=currentUserName; $('ur').textContent=i.icon+' '+i.label;
+  $('roleTag').innerHTML='<span class="bdg '+i.badge+'">'+i.icon+' '+i.label+'</span>';
+  $('nav-cat').style.display=currentRole==='admin'?'flex':'none';
+  $('btnCatSel').style.display=currentRole==='admin'?'inline-flex':'none';
+  $('btnUsersSel').style.display=currentRole==='admin'?'inline-flex':'none';
+  $('btnSettSel').style.display=currentRole==='admin'?'inline-flex':'none';
+}
+
+// ─── ADMIN: CREATE USER ───
+async function createUser(){
+  const name=gv('newUserName').trim(),email=gv('newUserEmail').trim(),
+        pass=gv('newUserPass'),role=gv('newUserRole');
+  const errEl=$('createUserErr');
+  if(!name||!email||!pass){errEl.textContent='Tous les champs sont requis.';errEl.style.display='block';return;}
+  if(pass.length<6){errEl.textContent='Mot de passe minimum 6 caractères.';errEl.style.display='block';return;}
+  errEl.style.display='none';
+  try {
+    // Create auth account using secondary app instance to avoid logging out admin
+    const secondaryApp = firebase.initializeApp(FIREBASE_CONFIG, 'secondary_'+Date.now());
+    const secondaryAuth = secondaryApp.auth();
+    const cred = await secondaryAuth.createUserWithEmailAndPassword(email, pass);
+    const uid = cred.user.uid;
+    // Store user profile in Firestore
+    await db.collection('users').doc(uid).set({
+      name, email, role, createdAt: new Date().toISOString(), active: true
+    });
+    await secondaryAuth.signOut();
+    await secondaryApp.delete();
+    toast('✅ Utilisateur '+name+' créé avec succès','ok');
+    setv('newUserName','');setv('newUserEmail','');setv('newUserPass','');
+    loadUsersList();
+  } catch(e) {
+    const msgs = {
+      'auth/email-already-in-use': 'Cet email est déjà utilisé.',
+      'auth/invalid-email': 'Email invalide.',
+      'auth/weak-password': 'Mot de passe trop faible.'
+    };
+    errEl.textContent = msgs[e.code]||e.message;
+    errEl.style.display='block';
+  }
+}
+
+async function loadUsersList(){
+  const list=$('usersList');if(!list)return;
+  list.innerHTML='<div style="color:var(--muted);font-size:12px;padding:8px;">Chargement...</div>';
+  try {
+    const snap = await db.collection('users').get();
+    list.innerHTML='';
+    snap.docs.forEach(doc=>{
+      const u=doc.data();const i=ROLE_INFO[u.role]||{label:u.role,icon:'👤',badge:'bop'};
+      const card=document.createElement('div');card.className='user-card';
+      card.innerHTML='<div class="user-card-avatar">'+((u.name||'?')[0].toUpperCase())+'</div>'+
+        '<div style="flex:1;"><div style="font-size:13px;font-weight:500;color:var(--text);">'+esc(u.name||'—')+'</div>'+
+        '<div style="font-size:11px;color:var(--muted);">'+esc(u.email||'—')+'</div></div>'+
+        '<span class="bdg '+i.badge+'">'+i.icon+' '+i.label+'</span>';
+      list.appendChild(card);
+    });
+    if(!snap.docs.length) list.innerHTML='<div class="dsempty">Aucun utilisateur.</div>';
+  } catch(e){ list.innerHTML='<div style="color:var(--err);font-size:12px;">Erreur: '+e.message+'</div>'; }
+}
+
+// ─── FIRESTORE LISTENERS ───
+function startListeners(){
+  // Catalogue (real-time)
+  unsubCatalogue = db.collection('config').doc('catalogue').onSnapshot(snap=>{
+    if(snap.exists){
+      const data = snap.data();
+      catalogue.edp = data.edp || [];
+      catalogue.articles = data.articles || [];
+    } else {
+      // Init default EDP
+      catalogue.edp = [
+        {code:'S1',label:'Eau de Parfum Bleu'},{code:'S2',label:'Eau de Parfum Rouge'},
+        {code:'S3',label:'Eau de Parfum Jaune'},{code:'S6',label:'Eau de Parfum Rose'},
+        {code:'S7',label:'Eau de Parfum Violet'}
+      ];
+      catalogue.articles = [];
+      saveCatalogue();
+    }
+    renderCatalogue();
+    renderDossierSelector();
+    setOnline(true);
+  }, err=>{setOnline(false);console.error('Catalogue listener error:',err);});
+
+  // Dossiers (real-time)
+  unsubDossiers = db.collection('dossiers').orderBy('createdAt','desc').onSnapshot(snap=>{
+    allDossiers = snap.docs.map(d=>({...d.data(),_id:d.id}));
+    renderDossierSelector();
+    // If a dossier is currently open, sync it
+    if(dossier){
+      const updated = allDossiers.find(d=>d.num===dossier.num);
+      if(updated && JSON.stringify(updated)!==JSON.stringify(dossier)){
+        dossier = updated;
+        refreshCurrentView();
+      }
+    }
+    setOnline(true);
+  }, err=>{setOnline(false);console.error('Dossiers listener error:',err);});
+}
+
+function stopListeners(){
+  if(unsubCatalogue){unsubCatalogue();unsubCatalogue=null;}
+  if(unsubDossiers){unsubDossiers();unsubDossiers=null;}
+}
+
+function refreshCurrentView(){
+  if(!dossier)return;
+  loadDossierHeaderUI(dossier);
+  renderBC(); renderCP(); renderFC();
+  renderSynthese(); renderProgress(); renderSignerList();
+}
+
+async function saveCatalogue(){
+  try {
+    await db.collection('config').doc('catalogue').set({edp:catalogue.edp, articles:catalogue.articles});
+  } catch(e){ toast('Erreur sauvegarde catalogue: '+e.message,'err'); }
+}
+
+async function saveDossier(){
+  if(!dossier){toast('Aucun dossier actif','err');return;}
+  // Collect form fields
+  dossier.date=gv('fDate');dossier.vrac=parseFloat(gv('fVrac'))||0;
+  dossier.resp=gv('fResp');dossier.obs=gv('fObs');dossier.statut=gv('fStatut');
+  if(!dossier.bv)dossier.bv={done:false};
+  ['Date','Of','Heure','Cuve','Origine','Dest','Qprev','Qreel','Um','Temp','Dens','Perem','Aspect','Odeur','Obs'].forEach(f=>{
+    const el=$('bv'+f);if(el)dossier.bv[f.toLowerCase()]=el.value;
+  });
+  dossier.bv.sigChef=gv('sigBvChef');dossier.bv.sigStock=gv('sigBvStock');
+  dossier.cout={qte:gv('coutQte'),sigResp:gv('sigCoutResp'),sigDir:gv('sigCoutDir')};
+  try {
+    const {_id,...data}=dossier;
+    await db.collection('dossiers').doc(dossier.num).set(data);
+    toast('💾 Dossier enregistré','ok');
+  } catch(e){ toast('Erreur: '+e.message,'err'); }
+}
+
+async function loadSettings(){
+  try {
+    const snap = await db.collection('config').doc('settings').get();
+    if(snap.exists){
+      appSettings = snap.data();
+      setv('permToken',appSettings.driveToken||'');
+      setv('permFolder',appSettings.driveFolder||'');
+    }
+  } catch(e){ console.warn('Settings load error:',e); }
+}
+
+async function saveSettings(){
+  appSettings.driveToken=gv('permToken');
+  appSettings.driveFolder=gv('permFolder');
+  try {
+    await db.collection('config').doc('settings').set(appSettings);
+    closeMod('modSettings');toast('✅ Paramètres sauvegardés','ok');
+  } catch(e){ toast('Erreur: '+e.message,'err'); }
+}
+
+// ─── DOSSIER COUNTER (Firestore atomic) ───
+async function genDFNum(){
+  const yr=getYY();
+  const ref = db.collection('config').doc('counters');
+  return db.runTransaction(async t=>{
+    const doc = await t.get(ref);
+    const data = doc.exists ? doc.data() : {};
+    const key = 'df_'+yr;
+    const n = (data[key]||0)+1;
+    t.set(ref,{...data,[key]:n},{merge:true});
+    return 'DF-'+yr+'-'+String(n).padStart(3,'0');
+  });
+}
+async function genLot(code){
+  const yr=getYY();
+  const ref = db.collection('config').doc('counters');
+  return db.runTransaction(async t=>{
+    const doc = await t.get(ref);
+    const data = doc.exists ? doc.data() : {};
+    const key = 'lot_'+code+'_'+yr;
+    const n = (data[key]||0)+1;
+    t.set(ref,{...data,[key]:n},{merge:true});
+    return 'LOT-'+code+'-'+yr+'-'+String(n).padStart(3,'0');
+  });
+}
+
+// ─── DOSSIER SELECTOR ───
+function renderDossierSelector(){
+  const adminCheck = currentRole==='admin';
+  $('adminNdf').style.display=adminCheck?'block':'none';
+  // EDP dropdown
+  const sel=$('newRef');sel.innerHTML='<option value="">-- Choisir une référence EDP --</option>';
+  catalogue.edp.forEach(r=>{
+    const hasOpen=allDossiers.some(d=>d.ref===r.code&&d.status==='open');
+    const hasClosed=allDossiers.some(d=>d.ref===r.code&&d.status==='closed');
+    const opt=document.createElement('option');opt.value=r.code;
+    opt.textContent=r.code+' — '+r.label+(hasOpen?' (dossier ouvert)':hasClosed?' (déjà utilisé)':'');
+    opt.disabled=hasOpen||hasClosed;sel.appendChild(opt);
+  });
+  // List
+  const list=$('dsList');list.innerHTML='';
+  const sorted=[...allDossiers].sort((a,b)=>(a.status==='open'?0:1)-(b.status==='open'?0:1)||b.num.localeCompare(a.num));
+  if(!sorted.length){list.innerHTML='<div class="dsempty">Aucun dossier. L\'administrateur doit en créer un.</div>';return;}
+  sorted.forEach(d=>{
+    const open=d.status==='open';
+    const canOpen=open||(currentRole==='admin'||currentRole==='chef');
+    const div=document.createElement('div');div.className='dsitem '+(open?'dopen':'dclosed');
+    div.innerHTML='<div class="dsnum">'+d.num+'</div><div style="flex:1;"><div style="font-size:13px;font-weight:500;color:var(--text);">'+esc(d.ref)+' — '+esc(edpLabel(d.ref))+'</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">'+esc(d.lot)+' · '+d.vrac+'L · '+(d.conds?d.conds.length:0)+' conditionnement(s)</div></div><div class="dsbadge '+(open?'sto':'stc')+'">'+(open?'Ouvert':'Clôturé')+'</div>';
+    if(canOpen)div.onclick=()=>openDossier(d);
+    list.appendChild(div);
+  });
+}
+
+async function createDossier(){
+  if(currentRole!=='admin'){toast('Seul l\'administrateur peut créer un dossier.','err');return;}
+  const ref=gv('newRef'),vrac=parseFloat(gv('newVrac'))||0,resp=gv('newResp').trim();
+  const err=$('ndfErr');
+  if(!ref){err.textContent='Sélectionnez une référence EDP.';err.style.display='block';return;}
+  if(allDossiers.some(d=>d.ref===ref&&d.status==='open')){err.textContent='Un dossier ouvert existe déjà pour cette référence.';err.style.display='block';return;}
+  if(allDossiers.some(d=>d.ref===ref&&d.status==='closed')){err.textContent='Cette référence a déjà été utilisée (1 dossier par référence).';err.style.display='block';return;}
+  err.style.display='none';
+  try {
+    const num = await genDFNum();
+    const lot = await genLot(ref);
+    const d = {num,ref,lot,vrac,resp,date:today(),status:'open',statut:'En cours',obs:'',conds:[],bv:{done:false},cout:{},createdAt:new Date().toISOString(),closedAt:null,closedMotif:'',createdBy:currentUser.uid};
+    await db.collection('dossiers').doc(num).set(d);
+    toast('✅ Dossier '+num+' créé','ok');
+    openDossier(d);
+  } catch(e){ toast('Erreur: '+e.message,'err'); }
+}
+
+function goCatalogue(){hideSc('scDossier');navTo('cat',null);}
+
+function openDossier(d){
+  dossier=d;activeCond=0;
+  hideSc('scDossier');
+  loadDossierHeaderUI(d);
+  applyAccess();
+  navTo(ROLE_ACCESS[currentRole][0]||'dash',null);
+  if(!d.conds||d.conds.length===0){if(!d.status||d.status==='open')addCond();}
+  else{renderBC();renderCP();renderFC();}
+  renderSynthese();renderProgress();renderSignerList();
+}
+
+function loadDossierHeaderUI(d){
+  const closed=d.status==='closed';
+  txt('dpNum',d.num);txt('dpRef',d.ref+' — '+edpLabel(d.ref));txt('dpLot',d.lot);
+  $('dpClosed').style.display=closed?'inline-flex':'none';
+  txt('dcNum',d.num);txt('dcStatut',closed?'🔒 Clôturé':'✅ Ouvert');
+  txt('dcRef',d.ref);txt('dcLot',d.lot);txt('dcNCond',d.conds?d.conds.length:0);txt('dcVrac',d.vrac||'—');
+  setv('fNum',d.num);setv('fRef',d.ref+' — '+edpLabel(d.ref));setv('fLot',d.lot);
+  setv('fDate',d.date);setv('fVrac',d.vrac);setv('fResp',d.resp||'');setv('fObs',d.obs||'');setv('fStatut',d.statut||'En cours');
+  const ds=fmt(d.date);
+  ['bcDNum','bvDNum','fcDNum','coutDNum','cpDNum'].forEach(id=>txt(id,d.num));
+  ['bcDDate','bvDDate','coutDDate'].forEach(id=>txt(id,ds));
+  txt('synthDNum',d.num);txt('driveFolderNm',d.num);
+  setv('bvRef',d.ref);setv('bvLot',d.lot);setv('coutRef',d.ref);setv('coutLot',d.lot);
+  $('cbanner').style.display=closed?'flex':'none';
+  $('btnClose').style.display=(currentRole==='admin'&&!closed)?'flex':'none';
+  if(d.bv){['Date','Of','Heure','Cuve','Origine','Dest','Qprev','Qreel','Um','Temp','Dens','Perem','Aspect','Odeur','Obs'].forEach(f=>{const el=$('bv'+f);if(el&&d.bv[f.toLowerCase()]!==undefined)el.value=d.bv[f.toLowerCase()]||'';});}
+  setv('sigBvChef',d.bv?.sigChef||'');setv('sigBvStock',d.bv?.sigStock||'');
+  if(d.cout){setv('coutQte',d.cout.qte||'');setv('sigCoutResp',d.cout.sigResp||'');setv('sigCoutDir',d.cout.sigDir||'');}
+  updateBVBadge(d.bv?.done);
+  if(appSettings.driveToken){$('closeTokenNote').style.display='block';$('closeTokenWrap').style.display='none';}
+  else{$('closeTokenNote').style.display='none';$('closeTokenWrap').style.display='block';}
+  setv('permToken',appSettings.driveToken||'');setv('permFolder',appSettings.driveFolder||'');
+}
+
+function onDateChg(v){const ds=fmt(v);['bcDDate','bvDDate','coutDDate'].forEach(id=>txt(id,ds));if(dossier){dossier.date=v;}}
+function onVracChg(v){txt('dcVrac',v||'—');if(dossier){dossier.vrac=parseFloat(v)||0;}}
+
+// ─── CONDITIONNEMENTS ───
+function addCond(){
+  if(!dossier||dossier.status==='closed')return;
+  if(!['chef','admin'].includes(currentRole)){toast("Seul le Chef d'Atelier peut créer une fiche.","err");return;}
+  if(!dossier.conds)dossier.conds=[];
+  dossier.conds.push(newCondData());
+  activeCond=dossier.conds.length-1;
+  renderAllTabs();
+  txt('dcNCond',dossier.conds.length);txt('niCC',dossier.conds.length>0?String(dossier.conds.length):'');txt('fcNCond',dossier.conds.length);
+  renderSynthese();renderProgress();
+}
+
+function condTabLabel(c,i){return c.format?'Format '+c.format:'Cond. #'+(i+1);}
+function renderAllTabs(){renderBC();renderCP();renderFC();}
+
+function makeSec(title,extraHdr){
+  const sec=document.createElement('div');sec.className='sec';sec.style.marginBottom='14px';
+  const hdr=document.createElement('div');hdr.className='sechdr';
+  hdr.innerHTML='<h3>'+title+'</h3>'+(extraHdr||'');sec.appendChild(hdr);
+  const body=document.createElement('div');body.className='secbody';sec.appendChild(body);
+  return sec;
+}
+
+// ─── BC TABS ───
+function renderBC(){
+  const tabs=$('bcTabs'),panels=$('bcPanels');if(!tabs||!panels)return;
+  tabs.innerHTML='';panels.innerHTML='';
+  if(!dossier||!dossier.conds||!dossier.conds.length){panels.innerHTML=emptyMsg('Aucun conditionnement. Créez-en un depuis la page <strong>Conditionnements</strong>.');return;}
+  dossier.conds.forEach((c,i)=>{
+    const tab=document.createElement('div');tab.className='ctab'+(i===activeCond?' active':'');
+    tab.textContent=condTabLabel(c,i);tab.onclick=()=>{activeCond=i;renderAllTabs();};tabs.appendChild(tab);
+    const panel=document.createElement('div');panel.className='cpanel'+(i===activeCond?' active':'');
+    panel.appendChild(buildBCPanel(c,i));panels.appendChild(panel);
+  });
+  if(dossier.conds[activeCond])populateBCRows(activeCond);
+}
+
+function buildBCPanel(c,i){
+  const lk=dossier.status==='closed';const bc=c.bc||{};const done=bc.done||false;
+  const wrap=document.createElement('div');
+  const s1=makeSec('Bordereau #'+(i+1)+' — '+(c.format?'Format '+c.format:'Conditionnement #'+(i+1)),'<span class="seccode"><span class="bdg '+(done?'bok':'bpend')+'" id="bcBadge'+i+'">'+(done?'Terminé':'Non terminé')+'</span></span>');
+  s1.querySelector('.secbody').innerHTML=
+    '<div class="fr f3"><div class="fg"><label>Date</label><input type="date" id="bcDate'+i+'" value="'+esc(bc.date||dossier.date||'')+'" '+(lk?'readonly':'')+' oninput="saveBcF('+i+',\'date\',this.value)"></div>'+
+    '<div class="fg"><label>N° OF</label><input type="text" value="'+esc(bc.of||'')+'" placeholder="OF-26-001" '+(lk?'readonly':'')+' oninput="saveBcF('+i+',\'of\',this.value)"></div>'+
+    '<div class="fg"><label>Demandeur</label><input type="text" value="'+esc(bc.demandeur||dossier.resp||'')+'" '+(lk?'readonly':'')+' oninput="saveBcF('+i+',\'demandeur\',this.value)"></div></div>'+
+    '<div class="fr f3"><div class="fg"><label>Référence EDP</label><input type="text" value="'+esc(dossier.ref)+'" readonly style="color:var(--gold);"></div>'+
+    '<div class="fg"><label>N° Lot Dossier</label><input type="text" value="'+esc(dossier.lot)+'" readonly style="color:var(--gold);"></div>'+
+    '<div class="fg"><label>Qté à Produire</label><input type="number" value="'+esc(bc.qte||c.planifie||'')+'" '+(lk?'readonly':'')+' oninput="saveBcF('+i+',\'qte\',this.value)"></div></div>';
+  wrap.appendChild(s1);
+  const s2=makeSec('Articles Demandés');
+  const body2=s2.querySelector('.secbody');
+  const tbl=document.createElement('table');tbl.className='dtbl';
+  tbl.innerHTML='<thead><tr><th>#</th><th>Référence Art.</th><th>Désignation</th><th>U/M</th><th>Qté Dem.</th><th>Qté Livrée</th><th>N° Lot Art.</th><th>Remarques</th>'+(lk?'':'<th></th>')+'</tr></thead>';
+  const tbody=document.createElement('tbody');tbody.id='bcTbody'+i;tbl.appendChild(tbody);
+  body2.appendChild(tbl);
+  if(!lk){const btn=document.createElement('button');btn.className='btnadd';btn.textContent='+ Ajouter une ligne';btn.onclick=()=>addBCRow(i);body2.appendChild(btn);}
+  wrap.appendChild(s2);
+  const s3=makeSec('Statut & Signatures');
+  const body3=s3.querySelector('.secbody');
+  const canChef=['chef','admin'].includes(currentRole);const canStock=['stock','admin'].includes(currentRole);
+  body3.innerHTML=
+    '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span class="bdg '+(done?'bok':'bpend')+'">'+(done?'Terminé':'Non terminé')+'</span>'+(!lk&&!done?'<button class="btn btndone" onclick="markBCDone('+i+')">Marquer Terminé</button>':'')+'</div>'+
+    '<div class="sigrow"><div class="sigbox"><label>Demandeur (Chef d\'Atelier)</label><input type="text" class="siginput'+(canChef?'':' locked')+'" value="'+esc(bc.sigChef||'')+'" '+(lk||!canChef?'readonly':'')+' oninput="saveBcF('+i+',\'sigChef\',this.value)"><div class="sigline">SIGNATURE</div></div>'+
+    '<div class="sigbox"><label>Gestionnaire Stock</label><input type="text" class="siginput'+(canStock?'':' locked')+'" value="'+esc(bc.sigStock||'')+'" '+(lk||!canStock?'readonly':'')+' oninput="saveBcF('+i+',\'sigStock\',this.value)"><div class="sigline">SIGNATURE</div></div></div>';
+  wrap.appendChild(s3);return wrap;
+}
+
+function populateBCRows(i){
+  const tbody=$('bcTbody'+i);if(!tbody||!dossier||!dossier.conds[i])return;
+  tbody.innerHTML='';(dossier.conds[i].bc?.rows||[]).forEach((r,j)=>appendBCRow(tbody,i,j,r));
+}
+function addBCRow(ci){
+  if(!dossier||!dossier.conds[ci])return;
+  if(!dossier.conds[ci].bc)dossier.conds[ci].bc={done:false,rows:[]};
+  const row={ref:'',des:'',um:'',qdem:'',qliv:'',lot:'',rem:''};
+  dossier.conds[ci].bc.rows.push(row);
+  const tbody=$('bcTbody'+ci);if(tbody)appendBCRow(tbody,ci,dossier.conds[ci].bc.rows.length-1,row);
+}
+function appendBCRow(tbody,ci,ji,row){
+  const lk=dossier.status==='closed';const tr=document.createElement('tr');
+  const nt=document.createElement('td');nt.className='tdnum';nt.textContent=ji+1;tr.appendChild(nt);
+  const refTd=document.createElement('td');const refI=mkInput('text',row.ref,'Ref. article',lk);
+  refI.oninput=function(){const info=artInfo(this.value);const cells=tr.querySelectorAll('td');if(info){if(cells[2]?.querySelector('input')&&!cells[2].querySelector('input').value)cells[2].querySelector('input').value=info.label;if(cells[3]?.querySelector('input')&&!cells[3].querySelector('input').value)cells[3].querySelector('input').value=info.um||'';}saveBcRow(ci,ji,'ref',this.value);};
+  refTd.appendChild(refI);tr.appendChild(refTd);
+  [['des','Désignation'],['um','U/M']].forEach(([k,ph])=>{const td=document.createElement('td');const inp=mkInput('text',row[k],ph,lk);inp.oninput=e=>saveBcRow(ci,ji,k,e.target.value);td.appendChild(inp);tr.appendChild(td);});
+  [['qdem','Qté'],['qliv','Qté']].forEach(([k,ph])=>{const td=document.createElement('td');const inp=mkInput('number',row[k],ph,lk);inp.oninput=e=>saveBcRow(ci,ji,k,e.target.value);td.appendChild(inp);tr.appendChild(td);});
+  [['lot','Lot'],['rem','Remarques']].forEach(([k,ph])=>{const td=document.createElement('td');const inp=mkInput('text',row[k],ph,lk);inp.oninput=e=>saveBcRow(ci,ji,k,e.target.value);td.appendChild(inp);tr.appendChild(td);});
+  if(!lk){const dtd=document.createElement('td');const del=document.createElement('button');del.className='btndel';del.textContent='×';del.onclick=()=>{dossier.conds[ci].bc.rows.splice(ji,1);tr.remove();};dtd.appendChild(del);tr.appendChild(dtd);}
+  tbody.appendChild(tr);
+}
+function saveBcF(i,k,v){if(dossier&&dossier.conds[i]){if(!dossier.conds[i].bc)dossier.conds[i].bc={done:false,rows:[]};dossier.conds[i].bc[k]=v;}}
+function saveBcRow(ci,ji,k,v){if(dossier?.conds[ci]?.bc?.rows?.[ji]!==undefined)dossier.conds[ci].bc.rows[ji][k]=v;}
+function markBCDone(i){
+  if(!dossier||!dossier.conds[i])return;
+  if(!dossier.conds[i].bc)dossier.conds[i].bc={done:false,rows:[]};
+  dossier.conds[i].bc.done=true;
+  const b=$('bcBadge'+i);if(b){b.className='bdg bok';b.textContent='Terminé';}
+  renderProgress();renderSignerList();toast('Bordereau #'+(i+1)+' terminé','ok');
+}
+
+// ─── CP TABS ───
+function renderCP(){
+  const tabs=$('cpCondTabs'),panels=$('cpCondPanels');if(!tabs||!panels)return;
+  tabs.innerHTML='';panels.innerHTML='';
+  if(!dossier||!dossier.conds||!dossier.conds.length){
+    const msg=currentRole==='operateur'?'Aucune fiche ouverte. Le Chef d\'Atelier doit d\'abord créer une fiche.':'Aucun conditionnement. Créez-en un depuis Conditionnements.';
+    panels.innerHTML=emptyMsg(msg);return;
+  }
+  const visible=currentRole==='operateur'?dossier.conds.map((c,i)=>({c,i})).filter(x=>!x.c.done):dossier.conds.map((c,i)=>({c,i}));
+  if(currentRole==='operateur'&&!visible.length){panels.innerHTML=emptyMsg('Toutes les fiches sont terminées.');return;}
+  visible.forEach(({c,i})=>{
+    const tab=document.createElement('div');tab.className='ctab'+(i===activeCond?' active':'');
+    tab.textContent=condTabLabel(c,i)+(c.done?' 🔒':'');tab.onclick=()=>{activeCond=i;renderAllTabs();};tabs.appendChild(tab);
+    const panel=document.createElement('div');panel.className='cpanel'+(i===activeCond?' active':'');
+    panel.appendChild(buildCPPanel(c,i));panels.appendChild(panel);
+  });
+  const ac=dossier.conds[activeCond];if(ac)POSTES.forEach(p=>populateCPRows(activeCond,p.key));
+}
+
+function buildCPPanel(c,i){
+  const wrap=document.createElement('div');
+  const ptabBar=document.createElement('div');ptabBar.className='ptabs';
+  POSTES.forEach((p,pi)=>{
+    const done=c.cp?.[p.key]?.done||false;
+    const pt=document.createElement('div');pt.className='ptab'+(pi===0?' active':'');pt.id='ptab-'+i+'-'+p.key;
+    pt.innerHTML=p.icon+' '+p.label+'<span class="pdone" id="pdone-'+i+'-'+p.key+'">'+(done?' ✓':'')+'</span>';
+    pt.onclick=()=>switchPosteTab(i,p.key);ptabBar.appendChild(pt);
+  });
+  wrap.appendChild(ptabBar);
+  POSTES.forEach((p,pi)=>{
+    const panel=document.createElement('div');panel.className='ppanel'+(pi===0?' active':'');panel.id='ppanel-'+i+'-'+p.key;
+    panel.appendChild(buildPosteSection(c,i,p));wrap.appendChild(panel);
+  });
+  return wrap;
+}
+
+function buildPosteSection(c,i,p){
+  const lk=dossier.status==='closed'||c.done===true;const dat=c.cp?.[p.key]||{};const done=dat.done||false;
+  const bcRows=c.bc?.rows||[];const wrap=document.createElement('div');
+  const s1=makeSec(p.icon+' Carte Poste — '+p.label,'<span class="seccode"><span class="bdg '+(done?'bok':'bpend')+'" id="cpBadge-'+i+'-'+p.key+'">'+(done?'Terminé':'Non terminé')+'</span></span>');
+  s1.querySelector('.secbody').innerHTML=
+    '<div class="fr f4"><div class="fg"><label>Date</label><input type="date" value="'+esc(dat.date||dossier.date||'')+'" '+(lk?'readonly':'')+' oninput="saveCP('+i+',\''+p.key+'\',\'date\',this.value)"></div>'+
+    '<div class="fg"><label>H. Début</label><input type="time" value="'+esc(dat.debut||'')+'" '+(lk?'readonly':'')+' oninput="saveCP('+i+',\''+p.key+'\',\'debut\',this.value)"></div>'+
+    '<div class="fg"><label>H. Fin</label><input type="time" value="'+esc(dat.fin||'')+'" '+(lk?'readonly':'')+' oninput="saveCP('+i+',\''+p.key+'\',\'fin\',this.value)"></div>'+
+    '<div class="fg"><label>N° Machine</label><input type="text" value="'+esc(dat.machine||'')+'" placeholder="M-001" '+(lk?'readonly':'')+' oninput="saveCP('+i+',\''+p.key+'\',\'machine\',this.value)"></div></div>'+
+    '<div class="fr f4"><div class="fg"><label>N° OF</label><input type="text" value="'+esc(dat.of||'')+'" '+(lk?'readonly':'')+' oninput="saveCP('+i+',\''+p.key+'\',\'of\',this.value)"></div>'+
+    '<div class="fg"><label>Opérateur</label><input type="text" value="'+esc(dat.operateur||'')+'" '+(lk?'readonly':'')+' oninput="saveCP('+i+',\''+p.key+'\',\'operateur\',this.value)"></div>'+
+    '<div class="fg"><label>Qté Prévue</label><input type="number" value="'+esc(dat.qprev||'')+'" '+(lk?'readonly':'')+' oninput="saveCP('+i+',\''+p.key+'\',\'qprev\',this.value)"></div>'+
+    '<div class="fg"><label>Qté Réalisée</label><input type="number" value="'+esc(dat.qreel||'')+'" '+(lk?'readonly':'')+' oninput="saveCP('+i+',\''+p.key+'\',\'qreel\',this.value);syncFCHisto('+i+');"></div></div>'+
+    '<div class="fg"><label>Observations</label><input type="text" value="'+esc(dat.obs||'')+'" '+(lk?'readonly':'')+' oninput="saveCP('+i+',\''+p.key+'\',\'obs\',this.value)"></div>';
+  wrap.appendChild(s1);
+  // Articles from BC
+  const s2=makeSec('Matières / Articles Utilisés','<span class="seccode" style="color:var(--info);font-size:11px;">Source : Bordereau de ce conditionnement</span>');
+  const body2=s2.querySelector('.secbody');
+  if(!bcRows.length)body2.innerHTML+='<div class="ibox mt2" style="font-size:11px;">Complétez d\'abord le Bordereau Articles de ce conditionnement.</div>';
+  const tbl=document.createElement('table');tbl.className='dtbl';
+  tbl.innerHTML='<thead><tr><th>#</th><th>Référence</th><th>Désignation</th><th>U/M</th><th>N° Lot</th><th>Qté</th><th>Perte Av.</th><th>Perte Ap.</th>'+(lk?'':'<th></th>')+'</tr></thead>';
+  const tbody=document.createElement('tbody');tbody.id='cpMat-'+i+'-'+p.key;tbl.appendChild(tbody);
+  body2.appendChild(tbl);
+  if(!lk){const btn=document.createElement('button');btn.className='btnadd';btn.textContent='+ Ajouter';btn.onclick=()=>addCPRow(i,p.key);body2.appendChild(btn);}
+  wrap.appendChild(s2);
+  // Arrets
+  const s3=makeSec("Temps d'Arrêt");
+  const body3=s3.querySelector('.secbody');
+  const tbl2=document.createElement('table');tbl2.className='dtbl';
+  tbl2.innerHTML='<thead><tr><th>#</th><th>Durée</th><th>Motif</th><th>Problème</th><th>Action Corrective</th>'+(lk?'':'<th></th>')+'</tr></thead>';
+  const tbody2=document.createElement('tbody');tbody2.id='cpArr-'+i+'-'+p.key;tbl2.appendChild(tbody2);
+  body3.appendChild(tbl2);
+  if(!lk){const btn2=document.createElement('button');btn2.className='btnadd';btn2.textContent='+ Ajouter';btn2.onclick=()=>addCPArrRow(i,p.key);body3.appendChild(btn2);}
+  wrap.appendChild(s3);
+  // Statut & Sigs
+  const s4=makeSec('Statut & Signatures');
+  const body4=s4.querySelector('.secbody');
+  const canOp=['operateur','admin'].includes(currentRole);const canChef=['chef','admin'].includes(currentRole);
+  body4.innerHTML='<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;"><span class="bdg '+(done?'bok':'bpend')+'">'+(done?'Terminé':'Non terminé')+'</span>'+(!lk&&!done?'<button class="btn btndone" onclick="markCPDone('+i+',\''+p.key+'\')">Marquer Terminé</button>':'')+'</div>'+
+    '<div class="sigrow"><div class="sigbox"><label>Opérateur</label><input type="text" class="siginput'+(canOp?'':' locked')+'" value="'+esc(dat.sigOp||'')+'" '+(lk||!canOp?'readonly':'')+' oninput="saveCP('+i+',\''+p.key+'\',\'sigOp\',this.value)"><div class="sigline">SIGNATURE</div></div>'+
+    '<div class="sigbox"><label>Responsable Unité</label><input type="text" class="siginput'+(canChef?'':' locked')+'" value="'+esc(dat.sigChef||'')+'" '+(lk||!canChef?'readonly':'')+' oninput="saveCP('+i+',\''+p.key+'\',\'sigChef\',this.value)"><div class="sigline">SIGNATURE</div></div></div>';
+  wrap.appendChild(s4);return wrap;
+}
+
+function switchPosteTab(ci,pkey){POSTES.forEach(p=>{const t=$('ptab-'+ci+'-'+p.key),panel=$('ppanel-'+ci+'-'+p.key);if(t)t.classList.toggle('active',p.key===pkey);if(panel)panel.classList.toggle('active',p.key===pkey);});}
+function saveCP(ci,pkey,k,v){if(dossier?.conds[ci]?.cp?.[pkey]){dossier.conds[ci].cp[pkey][k]=v;}}
+function markCPDone(ci,pkey){
+  if(!dossier?.conds[ci])return;dossier.conds[ci].cp[pkey].done=true;
+  const badge=$('cpBadge-'+ci+'-'+pkey);if(badge){badge.className='bdg bok';badge.textContent='Terminé';}
+  const done=$('pdone-'+ci+'-'+pkey);if(done)done.textContent=' ✓';
+  syncFCHisto(ci);renderProgress();renderSignerList();toast('Carte Poste '+pkey+' terminée','ok');
+}
+function populateCPRows(ci,pkey){
+  const cp=dossier?.conds[ci]?.cp?.[pkey];if(!cp)return;
+  const mt=$('cpMat-'+ci+'-'+pkey);if(mt){mt.innerHTML='';(cp.rows||[]).forEach((r,j)=>appendCPRow(mt,ci,pkey,j,r));}
+  const at=$('cpArr-'+ci+'-'+pkey);if(at){at.innerHTML='';(cp.arrRows||[]).forEach((r,j)=>appendCPArrRow(at,ci,pkey,j,r));}
+}
+function addCPRow(ci,pkey){
+  if(!dossier?.conds[ci])return;if(!dossier.conds[ci].cp[pkey].rows)dossier.conds[ci].cp[pkey].rows=[];
+  const row={ref:'',des:'',um:'',lot:'',qte:'',pav:'',pap:''};dossier.conds[ci].cp[pkey].rows.push(row);
+  const tbody=$('cpMat-'+ci+'-'+pkey);if(tbody)appendCPRow(tbody,ci,pkey,dossier.conds[ci].cp[pkey].rows.length-1,row);
+}
+function appendCPRow(tbody,ci,pkey,ji,row){
+  const lk=dossier.status==='closed';const bcRows=dossier.conds[ci]?.bc?.rows||[];
+  const tr=document.createElement('tr');
+  const nt=document.createElement('td');nt.className='tdnum';nt.textContent=ji+1;tr.appendChild(nt);
+  // REF
+  const refTd=document.createElement('td');
+  if(bcRows.length){
+    const sel=document.createElement('select');sel.style.cssText='background:transparent;border:1px solid transparent;color:var(--text);font-family:Jost,sans-serif;font-size:12px;outline:none;width:100%;border-radius:4px;';
+    sel.innerHTML='<option value="">-- Ref. --</option>'+bcRows.filter(r=>r.ref).map(r=>'<option value="'+esc(r.ref)+'" '+(row.ref===r.ref?'selected':'')+'>'+esc(r.ref)+'</option>').join('');
+    if(lk)sel.disabled=true;
+    sel.onchange=function(){
+      const found=bcRows.find(r=>r.ref===this.value);const cells=tr.querySelectorAll('td');
+      if(found){const di=cells[2]?.querySelector('input');const ui=cells[3]?.querySelector('input');if(di&&!di.value)di.value=found.des||'';if(ui&&!ui.value)ui.value=found.um||'';}
+      const artI=artInfo(this.value);if(artI){const di=cells[2]?.querySelector('input');const ui=cells[3]?.querySelector('input');if(di&&!di.value)di.value=artI.label;if(ui&&!ui.value)ui.value=artI.um||'';}
+      saveCPRow(ci,pkey,ji,'ref',this.value);
+    };refTd.appendChild(sel);
+  } else {
+    const inp=mkInput('text',row.ref,'Ref.',lk);
+    inp.oninput=function(){const info=artInfo(this.value);const cells=tr.querySelectorAll('td');if(info){if(cells[2]?.querySelector('input')&&!cells[2].querySelector('input').value)cells[2].querySelector('input').value=info.label;if(cells[3]?.querySelector('input')&&!cells[3].querySelector('input').value)cells[3].querySelector('input').value=info.um||'';}saveCPRow(ci,pkey,ji,'ref',this.value);};
+    refTd.appendChild(inp);
+  }
+  tr.appendChild(refTd);
+  [['des','Désignation'],['um','U/M']].forEach(([k,ph])=>{const td=document.createElement('td');const inp=mkInput('text',row[k],ph,lk);inp.oninput=e=>saveCPRow(ci,pkey,ji,k,e.target.value);td.appendChild(inp);tr.appendChild(td);});
+  const lotTd=document.createElement('td');
+  if(bcRows.length){
+    const sel=document.createElement('select');sel.style.cssText='background:transparent;border:1px solid transparent;color:var(--text);font-family:Jost,sans-serif;font-size:12px;outline:none;width:100%;border-radius:4px;';
+    sel.innerHTML='<option value="">-- Lot --</option>'+bcRows.filter(r=>r.lot).map(r=>'<option value="'+esc(r.lot)+'" '+(row.lot===r.lot?'selected':'')+'>'+esc(r.lot)+'</option>').join('');
+    if(lk)sel.disabled=true;sel.onchange=e=>saveCPRow(ci,pkey,ji,'lot',e.target.value);lotTd.appendChild(sel);
+  } else {const inp=mkInput('text',row.lot,'Lot',lk);inp.oninput=e=>saveCPRow(ci,pkey,ji,'lot',e.target.value);lotTd.appendChild(inp);}
+  tr.appendChild(lotTd);
+  [['qte','Qté'],['pav','P.Av.'],['pap','P.Ap.']].forEach(([k,ph])=>{const td=document.createElement('td');const inp=mkInput('number',row[k],ph,lk);inp.oninput=e=>saveCPRow(ci,pkey,ji,k,e.target.value);td.appendChild(inp);tr.appendChild(td);});
+  if(!lk){const dtd=document.createElement('td');const del=document.createElement('button');del.className='btndel';del.textContent='×';del.onclick=()=>{dossier.conds[ci].cp[pkey].rows.splice(ji,1);tr.remove();};dtd.appendChild(del);tr.appendChild(dtd);}
+  tbody.appendChild(tr);
+}
+function saveCPRow(ci,pkey,ji,k,v){if(dossier?.conds[ci]?.cp?.[pkey]?.rows?.[ji]!==undefined)dossier.conds[ci].cp[pkey].rows[ji][k]=v;}
+function addCPArrRow(ci,pkey){if(!dossier?.conds[ci])return;if(!dossier.conds[ci].cp[pkey].arrRows)dossier.conds[ci].cp[pkey].arrRows=[];const row={dur:'',motif:'',pb:'',ac:''};dossier.conds[ci].cp[pkey].arrRows.push(row);const tbody=$('cpArr-'+ci+'-'+pkey);if(tbody)appendCPArrRow(tbody,ci,pkey,dossier.conds[ci].cp[pkey].arrRows.length-1,row);}
+function appendCPArrRow(tbody,ci,pkey,ji,row){
+  const lk=dossier.status==='closed';const tr=document.createElement('tr');
+  const nt=document.createElement('td');nt.className='tdnum';nt.textContent=ji+1;tr.appendChild(nt);
+  [['dur','Durée'],['motif','Motif'],['pb','Problème'],['ac','Action']].forEach(([k,ph])=>{const td=document.createElement('td');const inp=mkInput('text',row[k],ph,lk);inp.oninput=function(){if(dossier?.conds[ci]?.cp?.[pkey]?.arrRows?.[ji])dossier.conds[ci].cp[pkey].arrRows[ji][k]=this.value;};td.appendChild(inp);tr.appendChild(td);});
+  if(!lk){const dtd=document.createElement('td');const del=document.createElement('button');del.className='btndel';del.textContent='×';del.onclick=()=>{dossier.conds[ci].cp[pkey].arrRows.splice(ji,1);tr.remove();};dtd.appendChild(del);tr.appendChild(dtd);}
+  tbody.appendChild(tr);
+}
+
+// ─── FC TABS ───
+function renderFC(){
+  const tabs=$('fcTabs'),panels=$('fcPanels');if(!tabs||!panels)return;
+  tabs.innerHTML='';panels.innerHTML='';
+  const addBtn=$('btnAddCond');if(addBtn)addBtn.style.display=dossier?.status==='closed'?'none':'inline-flex';
+  if(!dossier||!dossier.conds||!dossier.conds.length){panels.innerHTML=emptyMsg('Aucun conditionnement. Cliquez sur <strong>+ Nouveau Format</strong>.');return;}
+  dossier.conds.forEach((c,i)=>{
+    const tab=document.createElement('div');tab.className='ctab'+(i===activeCond?' active':'');
+    tab.textContent=condTabLabel(c,i)+(c.done?' ✅':'');tab.onclick=()=>{activeCond=i;renderAllTabs();};tabs.appendChild(tab);
+    const panel=document.createElement('div');panel.className='cpanel'+(i===activeCond?' active':'');
+    panel.appendChild(buildFCPanel(c,i));panels.appendChild(panel);
+  });
+  txt('fcNCond',dossier.conds.length);txt('niCC',dossier.conds.length>0?String(dossier.conds.length):'');
+  if(dossier.conds[activeCond])syncFCHisto(activeCond);
+}
+
+function buildFCPanel(c,i){
+  const lk=dossier.status==='closed';const wrap=document.createElement('div');
+  const fmtOpts=FORMATS.map(f=>'<option value="'+f+'" '+(c.format===f?'selected':'')+'>'+f+'</option>').join('');
+  const s1=makeSec('Identification — Conditionnement #'+(i+1));
+  s1.querySelector('.secbody').innerHTML=
+    '<div class="fr f3"><div class="fg"><label>Format / Contenance</label><select '+(lk?'disabled':'')+' onchange="saveC('+i+',\'format\',this.value)"><option value="">-- Choisir --</option>'+fmtOpts+'</select></div>'+
+    '<div class="fg"><label>N° Lot Produit Fini</label><input type="text" value="'+esc(c.lotPF)+'" placeholder="LOT-PF-..." '+(lk?'readonly':'')+' oninput="saveC('+i+',\'lotPF\',this.value)"></div>'+
+    '<div class="fg"><label>Date</label><input type="date" value="'+esc(c.date)+'" '+(lk?'readonly':'')+' oninput="saveC('+i+',\'date\',this.value)"></div></div>'+
+    '<div class="fr f2"><div class="fg"><label>Date de Péremption</label><input type="date" value="'+esc(c.peremption)+'" '+(lk?'readonly':'')+' oninput="saveC('+i+',\'peremption\',this.value)"></div>'+
+    '<div class="fg"><label>Lot Dossier (partagé)</label><input type="text" value="'+esc(dossier.lot)+'" readonly style="color:var(--gold);"></div></div>';
+  wrap.appendChild(s1);
+  const s2=makeSec('Historique des Opérations','<span class="seccode" style="color:var(--info);">Auto depuis les Cartes Postes</span>');
+  const histoTbl=document.createElement('table');histoTbl.className='dtbl';
+  histoTbl.innerHTML='<thead><tr><th>Poste</th><th>Date</th><th>H. Début</th><th>H. Fin</th><th>Qté</th><th>Opérateur</th><th>Statut</th></tr></thead>';
+  const histoTbody=document.createElement('tbody');histoTbody.id='fcHisto'+i;histoTbl.appendChild(histoTbody);
+  s2.querySelector('.secbody').appendChild(histoTbl);wrap.appendChild(s2);
+  const s3=makeSec('Bilan');
+  s3.querySelector('.secbody').innerHTML=
+    '<div class="fr f4"><div class="fg"><label>Qté Planifiée</label><input type="number" value="'+esc(c.planifie)+'" '+(lk?'readonly':'')+' oninput="saveC('+i+',\'planifie\',this.value);calcRdt('+i+')"></div>'+
+    '<div class="fg"><label>Qté Produite</label><input type="number" value="'+esc(c.produit)+'" '+(lk?'readonly':'')+' oninput="saveC('+i+',\'produit\',this.value);calcRdt('+i+')"></div>'+
+    '<div class="fg"><label>Qté Rejetée</label><input type="number" value="'+esc(c.rejete)+'" '+(lk?'readonly':'')+' oninput="saveC('+i+',\'rejete\',this.value);calcRdt('+i+')"></div>'+
+    '<div class="fg"><label>Rendement</label><input type="text" id="fcRdt'+i+'" value="'+esc(c.rendement)+'" readonly style="color:var(--gold);"></div></div>'+
+    '<div class="fr f2"><div class="fg"><label>Étiquettes</label><select '+(lk?'disabled':'')+' onchange="saveC('+i+',\'etiquettes\',this.value)"><option '+(c.etiquettes==='Conforme'?'selected':'')+'>Conforme</option><option '+(c.etiquettes==='Non Conforme'?'selected':'')+'>Non Conforme</option><option '+(c.etiquettes==='Non Applicable'?'selected':'')+'>Non Applicable</option></select></div>'+
+    '<div class="fg"><label>Emballage</label><select '+(lk?'disabled':'')+' onchange="saveC('+i+',\'emballage\',this.value)"><option '+(c.emballage==='Conforme'?'selected':'')+'>Conforme</option><option '+(c.emballage==='Non Conforme'?'selected':'')+'>Non Conforme</option><option '+(c.emballage==='Non Applicable'?'selected':'')+'>Non Applicable</option></select></div></div>'+
+    '<div class="fg mt2"><label>Conclusion</label><textarea '+(lk?'readonly':'')+' oninput="saveC('+i+',\'conclusion\',this.value)">'+esc(c.conclusion)+'</textarea></div>'+
+    '<div style="display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--borderl);">'+
+    '<span class="bdg '+(c.done?'bok':'bpend')+'" id="fcDoneBadge'+i+'">'+(c.done?'Fiche Terminée':'En cours')+'</span>'+
+    (!lk&&!c.done&&['chef','admin'].includes(currentRole)?'<button class="btn btndone" onclick="markFCDone('+i+')">Marquer Fiche Terminée</button>':'')+'</div>';
+  wrap.appendChild(s3);
+  const s4=makeSec('Signatures');
+  s4.querySelector('.secbody').innerHTML='<div class="sigrow"><div class="sigbox"><label>Responsable Conditionnement</label><input type="text" class="siginput" value="'+esc(c.sigResp)+'" '+(lk?'readonly':'')+' oninput="saveC('+i+',\'sigResp\',this.value)"><div class="sigline">SIGNATURE</div></div><div class="sigbox"><label>Responsable Qualité</label><input type="text" class="siginput" value="'+esc(c.sigQualite)+'" '+(lk?'readonly':'')+' oninput="saveC('+i+',\'sigQualite\',this.value)"><div class="sigline">SIGNATURE</div></div></div>';
+  wrap.appendChild(s4);return wrap;
+}
+
+function saveC(i,k,v){if(!dossier||!dossier.conds[i])return;dossier.conds[i][k]=v;if(k==='format'){renderBC();renderCP();renderFC();}else renderSynthese();}
+function calcRdt(i){if(!dossier?.conds[i])return;const c=dossier.conds[i];const p=parseFloat(c.planifie)||0,r=parseFloat(c.produit)||0;const rdt=p>0?((r/p)*100).toFixed(1)+'%':'';c.rendement=rdt;const el=$('fcRdt'+i);if(el)el.value=rdt;renderSynthese();}
+function markFCDone(i){if(!dossier||!dossier.conds[i])return;dossier.conds[i].done=true;const b=$('fcDoneBadge'+i);if(b){b.className='bdg bok';b.textContent='Fiche Terminée';}renderFC();renderProgress();renderSignerList();toast('Fiche #'+(i+1)+' terminée','ok');}
+function syncFCHisto(ci){
+  const tbody=$('fcHisto'+ci);if(!tbody||!dossier?.conds[ci])return;
+  tbody.innerHTML='';let hasData=false;
+  POSTES.forEach(p=>{const dat=dossier.conds[ci].cp?.[p.key]||{};if(!dat.date&&!dat.qreel)return;hasData=true;const done=dat.done||false;const tr=document.createElement('tr');
+    tr.innerHTML='<td><strong>'+p.icon+' '+p.label+'</strong></td><td>'+(dat.date?fmt(dat.date):'—')+'</td><td>'+(dat.debut||'—')+'</td><td>'+(dat.fin||'—')+'</td><td style="color:var(--ok);font-weight:500;">'+(dat.qreel||'—')+'</td><td>'+(dat.operateur||'—')+'</td><td><span class="bdg '+(done?'bok':'bpend')+'" style="font-size:9px;">'+(done?'Terminé':'En cours')+'</span></td>';
+    tbody.appendChild(tr);
+  });
+  if(!hasData)tbody.innerHTML='<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:12px;font-size:12px;">Données auto depuis les Cartes Postes.</td></tr>';
+}
+
+function markBVDone(){if(!dossier)return;dossier.bv.done=true;updateBVBadge(true);renderProgress();renderSignerList();toast('Bordereau Vrac terminé','ok');}
+function updateBVBadge(done){const b=$('bvBadge'),btn=$('bvDoneBtn');if(b){b.className=done?'bdg bok':'bdg bpend';b.textContent=done?'Terminé':'Non terminé';}if(btn)btn.style.display=done?'none':'inline-flex';}
+
+// ─── COUT ───
+function addCoutRow(tbodyId){
+  const tbody=$(tbodyId);if(!tbody)return;const n=tbody.querySelectorAll('tr').length+1;
+  const tr=document.createElement('tr');const nt=document.createElement('td');nt.className='tdnum';nt.textContent=n;tr.appendChild(nt);
+  const refTd=document.createElement('td');const refI=mkInput('text','','Référence');const desId='cdes_'+tbodyId+'_'+n;refI.dataset.desId=desId;
+  refI.oninput=function(){const info=artInfo(this.value);if(info){const des=$(this.dataset.desId);if(des&&!des.value)des.value=info.label;const arr=tr.querySelectorAll('input');if(arr[2]&&!arr[2].value)arr[2].value=info.um||'';}};refTd.appendChild(refI);tr.appendChild(refTd);
+  const desTd=document.createElement('td');const desI=mkInput('text','','Désignation');desI.id=desId;desTd.appendChild(desI);tr.appendChild(desTd);
+  ['U/M','0','0'].forEach((ph,idx)=>{const td=document.createElement('td');const inp=mkInput(idx>0?'number':'text','',ph);if(idx>0){inp.step='0.01';inp.oninput=calcCout;}td.appendChild(inp);tr.appendChild(td);});
+  const mTd=document.createElement('td');mTd.className='gold';mTd.textContent='0';tr.appendChild(mTd);
+  const dtd=document.createElement('td');const del=document.createElement('button');del.className='btndel';del.textContent='×';del.onclick=()=>{tr.remove();calcCout();};dtd.appendChild(del);tr.appendChild(dtd);
+  tbody.appendChild(tr);calcCout();
+}
+function addMORow(){
+  const tbody=$('coutMoTbody');if(!tbody)return;const n=tbody.querySelectorAll('tr').length+1;
+  const tr=document.createElement('tr');const nt=document.createElement('td');nt.className='tdnum';nt.textContent=n;tr.appendChild(nt);
+  ['Poste','Opérateur'].forEach(ph=>{const td=document.createElement('td');const inp=mkInput('text','',ph);td.appendChild(inp);tr.appendChild(td);});
+  [0,1].forEach(()=>{const td=document.createElement('td');const inp=mkInput('number','','0');inp.step='0.01';inp.oninput=calcCout;td.appendChild(inp);tr.appendChild(td);});
+  const mTd=document.createElement('td');mTd.className='gold';mTd.textContent='0';tr.appendChild(mTd);
+  const dtd=document.createElement('td');const del=document.createElement('button');del.className='btndel';del.textContent='×';del.onclick=()=>{tr.remove();calcCout();};dtd.appendChild(del);tr.appendChild(dtd);
+  tbody.appendChild(tr);
+}
+function calcEcart(){const p=parseFloat(gv('bvQprev'))||0,r=parseFloat(gv('bvQreel'))||0;setv('bvEcart',(r-p).toFixed(3));}
+function calcCout(){
+  let mp=0,ac=0,mo=0;
+  ['coutMpTbody','coutAcTbody'].forEach((id,ix)=>{let s=0;document.querySelectorAll('#'+id+' tr').forEach(tr=>{const ins=tr.querySelectorAll('input[type="number"]');if(ins.length>=2){const m=(parseFloat(ins[0].value)||0)*(parseFloat(ins[1].value)||0);s+=m;const cells=tr.querySelectorAll('td');if(cells.length>6)cells[6].textContent=gnf(m);}});if(ix===0){mp=s;txt('coutMpTot',gnf(s)+' GNF');}else{ac=s;txt('coutAcTot',gnf(s)+' GNF');}});
+  document.querySelectorAll('#coutMoTbody tr').forEach(tr=>{const ins=tr.querySelectorAll('input[type="number"]');if(ins.length>=2){const m=(parseFloat(ins[0].value)||0)*(parseFloat(ins[1].value)||0);mo+=m;const cells=tr.querySelectorAll('td');if(cells.length>5)cells[5].textContent=gnf(m);}});
+  txt('coutMoTot',gnf(mo)+' GNF');
+  const pct=parseFloat(gv('chargesPct'))||0,base=mp+ac+mo,ch=base*pct/100,tot=base+ch,qte=parseFloat(gv('coutQte'))||1;
+  txt('csMp',gnf(mp)+' GNF');txt('csAc',gnf(ac)+' GNF');txt('csMo',gnf(mo)+' GNF');txt('csCh',gnf(ch)+' GNF');txt('csTot',gnf(tot)+' GNF');txt('csUnit',gnf(tot/qte)+' GNF');
+}
+
+// ─── SYNTHESE ───
+function renderSynthese(){
+  if(!dossier)return;const tbody=$('synthBody'),empty=$('synthEmpty');if(!tbody)return;
+  tbody.innerHTML='';const conds=dossier.conds||[];
+  if(!conds.length){if(empty)empty.style.display='block';txt('sQtot','0');txt('sRjt','0');txt('sRdt','—');return;}
+  if(empty)empty.style.display='none';let tp=0,tprd=0,trej=0;
+  conds.forEach((c,i)=>{const plan=parseFloat(c.planifie)||0,prod=parseFloat(c.produit)||0,rej=parseFloat(c.rejete)||0;const rdt=plan>0?((prod/plan)*100).toFixed(1)+'%':'—';tp+=plan;tprd+=prod;trej+=rej;const bcDone=c.bc?.done||false;const allCP=POSTES.every(p=>c.cp?.[p.key]?.done);const tr=document.createElement('tr');tr.innerHTML='<td class="tdnum">'+(i+1)+'</td><td><strong>'+(c.format||'—')+'</strong></td><td style="font-size:11px;color:var(--muted);">'+(c.lotPF||'—')+'</td><td>'+(plan||'—')+'</td><td style="color:var(--ok);">'+(prod||'—')+'</td><td style="color:'+(rej>0?'var(--err)':'var(--muted)')+';">'+(rej||'0')+'</td><td><strong class="'+(rdt!=='—'?'gold':'')+'">'+(rdt||'—')+'</strong></td><td style="font-size:11px;">'+(c.peremption?fmt(c.peremption):'—')+'</td><td><span class="bdg '+(bcDone?'bok':'bpend')+'" style="font-size:9px;">'+(bcDone?'Terminé':'En attente')+'</span></td><td><span class="bdg '+(allCP?'bok':'bpend')+'" style="font-size:9px;">'+(allCP?'OK':'En cours')+'</span></td>';tbody.appendChild(tr);});
+  const gRdt=tp>0?((tprd/tp)*100).toFixed(1)+'%':'—';txt('sPlan',tp||'0');txt('sProd',tprd||'0');txt('sRej',trej||'0');txt('sRdtT',gRdt);txt('sQtot',tprd);txt('sRjt',trej);txt('sRdt',gRdt);txt('synthDNum',dossier.num);
+}
+
+// ─── PROGRESS ───
+function renderProgress(){
+  const list=$('progList');if(!list||!dossier)return;list.innerHTML='';
+  const conds=dossier.conds||[];
+  const docs=[
+    {id:'bc',name:'Bordereaux Articles de Conditionnement',code:'FO-BC-001',done:conds.length>0&&conds.every(c=>c.bc?.done)},
+    {id:'bv',name:'Bordereau Transfert Produit en Vrac',code:'FO-BT-002',done:dossier.bv?.done||false},
+    {id:'cp',name:'Cartes Postes (3 × '+conds.length+' cond.)',code:'FO-SMQ-030',done:conds.length>0&&conds.every(c=>POSTES.every(p=>c.cp?.[p.key]?.done))},
+    {id:'fc',name:'Conditionnements ('+conds.length+')',code:'FO-FC-004',done:conds.length>0&&conds.every(c=>parseFloat(c.produit)>0)},
+    {id:'cout',name:'Fiche de Coût de Production',code:'FO-CP-005',done:!!gv('coutQte')}
+  ];
+  docs.forEach(d=>{const div=document.createElement('div');div.style.cssText='display:flex;align-items:center;gap:13px;padding:9px 13px;background:var(--d3);border-radius:6px;cursor:pointer;border:1px solid transparent;transition:all .2s;margin-bottom:6px;';div.onmouseover=()=>div.style.borderColor='var(--border)';div.onmouseout=()=>div.style.borderColor='transparent';div.onclick=()=>navTo(d.id,null);div.innerHTML='<div style="width:8px;height:8px;border-radius:50%;background:'+(d.done?'var(--ok)':'var(--d4)')+(d.done?'':';border:1px solid var(--muted)')+';flex-shrink:0;"></div><span style="font-size:12.5px;flex:1;">'+d.name+'</span><span style="font-size:10px;color:var(--muted);letter-spacing:1px;">'+d.code+'</span>';list.appendChild(div);});
+}
+
+// ─── SIGNER ───
+function renderSignerList(){
+  const listEl=$('signerList');if(!listEl)return;listEl.innerHTML='';
+  if(!dossier){listEl.innerHTML='<div style="padding:20px;text-align:center;color:var(--muted);">Sélectionnez un dossier.</div>';return;}
+  const i=ROLE_INFO[currentRole]||{label:currentRole};txt('signerRoleInfo',i.label);
+  const items=[];const conds=dossier.conds||[];
+  if(['chef','admin'].includes(currentRole)){
+    conds.forEach((c,ci)=>{const bc=c.bc||{};if(!bc.sigChef)items.push({type:'bc',label:'Bordereau Articles #'+(ci+1)+' — '+(c.format||'Cond. #'+(ci+1)),desc:"Signature Chef d'Atelier requise",action:function(){activeCond=ci;navTo('bc',null);}});});
+    if(!gv('sigBvChef'))items.push({type:'bv',label:'Bordereau Transfert Vrac',desc:"Signature Chef d'Atelier requise",action:function(){navTo('bv',null);}});
+    conds.forEach((c,ci)=>{POSTES.forEach(p=>{const dat=c.cp?.[p.key]||{};if(!dat.sigChef)items.push({type:'cp',label:'Carte Poste '+p.label+' — Cond. #'+(ci+1),desc:'Signature Responsable Unité requise',action:function(){activeCond=ci;navTo('cp',null);setTimeout(()=>switchPosteTab(ci,p.key),150);}});});});
+  }
+  if(['stock','admin'].includes(currentRole)){
+    conds.forEach((c,ci)=>{const bc=c.bc||{};if(!bc.sigStock)items.push({type:'bc',label:'Bordereau Articles #'+(ci+1)+' — '+(c.format||'Cond. #'+(ci+1)),desc:'Signature Responsable Stock requise',action:function(){activeCond=ci;navTo('bc',null);}});});
+    if(!gv('sigBvStock'))items.push({type:'bv',label:'Bordereau Transfert Vrac',desc:'Signature Responsable Stock requise',action:function(){navTo('bv',null);}});
+  }
+  if(currentRole==='operateur'){
+    conds.forEach((c,ci)=>{POSTES.forEach(p=>{const dat=c.cp?.[p.key]||{};if(!dat.sigOp)items.push({type:'cp',label:'Carte Poste '+p.label+' — Cond. #'+(ci+1),desc:'Signature Opérateur requise',action:function(){activeCond=ci;navTo('cp',null);setTimeout(()=>switchPosteTab(ci,p.key),150);}});});});
+  }
+  const badge=$('niSignerCnt');if(badge)badge.textContent=items.length>0?' '+items.length:'';
+  if(!items.length){listEl.innerHTML='<div style="padding:24px;text-align:center;color:var(--ok);font-size:14px;">Aucun document en attente de votre signature.</div>';return;}
+  const typeColors={bc:'var(--gold)',bv:'var(--info)',cp:'var(--ok)'};
+  items.forEach(item=>{const div=document.createElement('div');div.style.cssText='display:flex;align-items:center;gap:14px;padding:13px 16px;background:var(--d3);border-radius:8px;border:1px solid var(--borderl);margin-bottom:8px;cursor:pointer;transition:all .2s;';div.onmouseover=()=>div.style.borderColor='var(--gold)';div.onmouseout=()=>div.style.borderColor='var(--borderl)';div.onclick=item.action;div.innerHTML='<div style="width:4px;height:40px;border-radius:2px;background:'+(typeColors[item.type]||'var(--muted)')+';flex-shrink:0;"></div><div style="flex:1;"><div style="font-size:13px;font-weight:500;color:var(--text);">'+esc(item.label)+'</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">'+esc(item.desc)+'</div></div><span style="font-size:12px;color:var(--gold);">Signer →</span>';listEl.appendChild(div);});
+}
+
+// ─── CATALOGUE ───
+function switchCatTab(tab,el){document.querySelectorAll('.cattab').forEach(t=>t.classList.remove('active'));el.classList.add('active');$('catEdp').style.display=tab==='edp'?'block':'none';$('catArt').style.display=tab==='art'?'block':'none';}
+function renderCatalogue(){
+  const edpTb=$('edpTbody');
+  if(edpTb){edpTb.innerHTML='';if(!catalogue.edp.length){edpTb.innerHTML='<tr><td colspan="4" style="text-align:center;padding:14px;color:var(--muted);">Aucune référence EDP.</td></tr>';}
+  else catalogue.edp.forEach((r,i)=>{const nb=allDossiers.filter(d=>d.ref===r.code).length;const tr=document.createElement('tr');tr.innerHTML='<td><strong style="color:var(--gold);">'+esc(r.code)+'</strong></td><td style="color:var(--text);">'+esc(r.label)+'</td><td style="color:var(--muted);">'+nb+'</td>';const delTd=document.createElement('td');if(!allDossiers.some(d=>d.ref===r.code)){const del=document.createElement('button');del.className='btndel';del.textContent='×';del.onclick=()=>{catalogue.edp.splice(i,1);saveCatalogue();};delTd.appendChild(del);}else delTd.innerHTML='<span style="font-size:10px;color:var(--muted);">Utilisé</span>';tr.appendChild(delTd);edpTb.appendChild(tr);});}
+  const artTb=$('artTbody');
+  if(artTb){artTb.innerHTML='';if(!catalogue.articles.length){artTb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:16px;color:var(--muted);">Aucun article. Ajoutez-en ci-dessous.</td></tr>';}
+  else catalogue.articles.forEach((a,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td><strong style="color:var(--gold);">'+esc(a.ref)+'</strong></td><td style="color:var(--text);">'+esc(a.label)+'</td><td style="color:var(--text);">'+esc(a.um||'—')+'</td><td style="font-size:11px;color:var(--muted);">'+esc(a.cat||'—')+'</td>';const delTd=document.createElement('td');const del=document.createElement('button');del.className='btndel';del.textContent='×';del.onclick=()=>{catalogue.articles.splice(i,1);saveCatalogue();};delTd.appendChild(del);tr.appendChild(delTd);artTb.appendChild(tr);});}
+}
+function addEdp(){const code=gv('newEdpCode').trim().toUpperCase(),label=gv('newEdpLabel').trim();if(!code||!label){toast('Code et désignation requis','err');return;}if(catalogue.edp.find(r=>r.code===code)){toast('Code déjà existant','err');return;}catalogue.edp.push({code,label});saveCatalogue();setv('newEdpCode','');setv('newEdpLabel','');toast('EDP '+code+' ajouté','ok');}
+function addArticle(){const ref=gv('newArtRef').trim(),label=gv('newArtLabel').trim(),um=gv('newArtUm').trim(),cat=gv('newArtCat');if(!ref||!label){toast('Référence et désignation requises','err');return;}if(catalogue.articles.find(a=>a.ref.toUpperCase()===ref.toUpperCase())){toast('Référence déjà existante','err');return;}catalogue.articles.push({ref,label,um,cat});saveCatalogue();setv('newArtRef','');setv('newArtLabel','');setv('newArtUm','');toast('Article '+ref+' ajouté','ok');}
+
+// ─── ACCESS ───
+function applyAccess(){
+  const access=ROLE_ACCESS[currentRole]||[];
+  ['dash','bc','bv','cp','fc','cout','synth','cat','signer'].forEach(p=>{const el=$('nav-'+p);if(!el)return;access.includes(p)?el.classList.remove('locked'):el.classList.add('locked');});
+  $('btnDrive').style.opacity=(['operateur','stock'].includes(currentRole))?'0.3':'1';
+  $('btnDrive').style.pointerEvents=(['operateur','stock'].includes(currentRole))?'none':'auto';
+}
+
+// ─── NAVIGATION ───
+function navTo(pgId,navEl){
+  if(navEl&&navEl.classList.contains('locked')){toast('Accès non autorisé pour votre profil','err');return;}
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const pg=$('page-'+pgId);if(pg)pg.classList.add('active');
+  document.querySelectorAll('.navi').forEach(n=>n.classList.remove('active'));
+  if(navEl)navEl.classList.add('active');else{const el=$('nav-'+pgId);if(el)el.classList.add('active');}
+  const titles={dash:'Tableau de Bord',bc:'1. Bordereaux Articles de Conditionnement',bv:'2. Bordereau Transfert Vrac',cp:'3. Cartes Postes',fc:'4. Conditionnements',cout:'5. Coût de Production',synth:'Synthèse du Dossier',signer:'Documents à Signer',cat:'Catalogue'};
+  txt('pgTitle',titles[pgId]||'');
+  if(pgId==='synth')renderSynthese();
+  if(pgId==='dash')renderProgress();
+  if(pgId==='cat')renderCatalogue();
+  if(pgId==='bc')renderBC();
+  if(pgId==='cp')renderCP();
+  if(pgId==='fc')renderFC();
+  if(pgId==='signer')renderSignerList();
+}
+
+// ─── CLOTURE ───
+async function doCloture(){
+  if(!dossier)return;const token=gv('closeToken')||appSettings.driveToken;
+  if(!token){toast('Token Drive requis','err');return;}
+  $('closeConfirmBtn').disabled=true;$('closeCancelBtn').disabled=true;
+  $('closeStepsWrap').style.display='block';resetDst('cdst');
+  dossier.status='closed';dossier.closedAt=new Date().toISOString();dossier.closedMotif=gv('closeMotif');dossier.closedBy=currentUser.uid;
+  try {
+    const {_id,...data}=dossier;
+    await db.collection('dossiers').doc(dossier.num).set(data);
+    await execDriveSaveInternal(token,appSettings.driveFolder,'cdst');
+    closeMod('modClose');loadDossierHeaderUI(dossier);applyAccess();toast('Dossier '+dossier.num+' clôturé et sauvegardé','ok');
+  } catch(e){ toast('Drive: '+e.message+'. Clôturé localement.','err');closeMod('modClose');loadDossierHeaderUI(dossier);applyAccess(); }
+}
+
+// ─── DRIVE ───
+function openDriveMod(){if(dossier)txt('driveFolderNm',dossier.num);setv('driveToken',appSettings.driveToken||'');setv('driveParent',appSettings.driveFolder||'');$('driveStepsWrap').style.display='none';resetDst('dst');openMod('modDrive');}
+async function execDriveSave(){const token=gv('driveToken')||appSettings.driveToken,parent=gv('driveParent')||appSettings.driveFolder||null;if(!token){toast('Token requis','err');return;}if(!dossier){toast('Aucun dossier actif','err');return;}$('driveGoBtn').disabled=true;$('driveCancelBtn').disabled=true;$('driveStepsWrap').style.display='block';resetDst('dst');try{await execDriveSaveInternal(token,parent,'dst');$('driveGoBtn').textContent='Sauvegardé';$('driveCancelBtn').disabled=false;$('driveCancelBtn').textContent='Fermer';toast(dossier.num+' sauvegardé sur Drive','ok');}catch(e){toast(e.message,'err');$('driveGoBtn').disabled=false;$('driveCancelBtn').disabled=false;}}
+function resetDst(pfx){for(let i=1;i<=7;i++){const e=$(pfx+'-'+i);if(e){e.className='dsts sw';e.textContent='En attente';}}}
+function setDst(pfx,n,st){const e=$(pfx+'-'+n);if(!e)return;const cls={go:'sgo',ok:'sok',err:'serr'};e.className='dsts '+(cls[st]||'sw');e.textContent=st==='go'?'En cours...':st==='ok'?'OK':st==='err'?'Erreur':'—';}
+async function execDriveSaveInternal(token,parent,pfx){
+  setDst(pfx,1,'go');const folder=await createDriveFolder(token,dossier.num,parent);const fid=folder.id;setDst(pfx,1,'ok');
+  const h=t=>'=== '+t+' ===\nDossier: '+dossier.num+' | Ref: '+dossier.ref+' | Lot: '+dossier.lot+'\n\n';
+  const conds=dossier.conds||[];
+  setDst(pfx,2,'go');let bcTxt=h('BORDEREAUX ARTICLES FO-BC-001');conds.forEach((c,i)=>{bcTxt+='\n[Cond. #'+(i+1)+' — Format: '+(c.format||'?')+']\nStatut: '+(c.bc?.done?'Terminé':'En attente')+'\n';(c.bc?.rows||[]).forEach(r=>{bcTxt+='  Ref: '+r.ref+' | '+r.des+' | Qte: '+r.qdem+'/'+r.qliv+' | Lot: '+r.lot+'\n';});});await uploadFile(token,fid,dossier.num+'_1_Bordereaux_Articles.txt',bcTxt);setDst(pfx,2,'ok');
+  setDst(pfx,3,'go');await uploadFile(token,fid,dossier.num+'_2_Bordereau_Vrac.txt',h('BORDEREAU VRAC FO-BT-002')+'Statut: '+(dossier.bv?.done?'Terminé':'En attente'));setDst(pfx,3,'ok');
+  setDst(pfx,4,'go');let cpTxt=h('CARTES POSTES FO-SMQ-030');conds.forEach((c,i)=>{cpTxt+='\n=== Cond. #'+(i+1)+' ('+( c.format||'?')+') ===\n';POSTES.forEach(p=>{const d=c.cp?.[p.key]||{};cpTxt+=p.icon+' '+p.label+': '+(d.date||'—')+' | '+(d.debut||'—')+'→'+(d.fin||'—')+' | Qte: '+(d.qreel||'—')+'/'+(d.qprev||'—')+' | Op: '+(d.operateur||'—')+' | '+(d.done?'Terminé':'En attente')+'\n';});});await uploadFile(token,fid,dossier.num+'_3_Cartes_Postes.txt',cpTxt);setDst(pfx,4,'ok');
+  setDst(pfx,5,'go');let fcTxt=h('CONDITIONNEMENTS FO-FC-004');conds.forEach((c,i)=>{fcTxt+='\n[#'+(i+1)+' Format: '+(c.format||'?')+' | Lot PF: '+(c.lotPF||'—')+']\nPlanifié: '+(c.planifie||'—')+' | Produit: '+(c.produit||'—')+' | Rendt: '+(c.rendement||'—')+'\n';});await uploadFile(token,fid,dossier.num+'_4_Conditionnements.txt',fcTxt);setDst(pfx,5,'ok');
+  setDst(pfx,6,'go');await uploadFile(token,fid,dossier.num+'_5_Cout.txt',h('COUT PRODUCTION FO-CP-005')+'Total: '+($('csTot')?.textContent||'—'));setDst(pfx,6,'ok');
+  setDst(pfx,7,'go');const {_id,...cleanDossier}=dossier;await uploadFile(token,fid,dossier.num+'_COMPLET.json',JSON.stringify(cleanDossier,null,2),'application/json');setDst(pfx,7,'ok');
+}
+async function createDriveFolder(token,name,parentId){const meta={name,mimeType:'application/vnd.google-apps.folder',...(parentId?{parents:[parentId]}:{})};const r=await fetch('https://www.googleapis.com/drive/v3/files',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(meta)});if(!r.ok){const e=await r.json();throw new Error(e.error?.message||r.status);}return r.json();}
+async function uploadFile(token,fid,name,content,mime='text/plain'){const meta={name,mimeType:mime,parents:[fid]};const form=new FormData();form.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));form.append('file',new Blob([content],{type:mime}));const r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{Authorization:'Bearer '+token},body:form});if(!r.ok){const e=await r.json();throw new Error(e.error?.message||r.status);}return r.json();}
+
+// ─── PDF (jsPDF) ───
+function generatePDF(){
+  if(!dossier){toast('Ouvrez un dossier pour générer le PDF','err');return;}
+  const {jsPDF}=window.jspdf;if(!jsPDF){toast('jsPDF non chargé','err');return;}
+  toast('Génération du PDF...','info');
+  setTimeout(()=>{
+    try{
+      const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+      const W=210,M=15,CW=W-M*2;let y=M;
+      const gold=[201,168,76],black=[20,20,20],grey=[100,100,100],lg=[240,238,233];
+      function sf(bold,size){doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);}
+      function sc(rgb){doc.setTextColor(...rgb);}
+      function line(x1,y1,x2,y2,rgb,w){doc.setDrawColor(...(rgb||[200,200,200]));doc.setLineWidth(w||0.3);doc.line(x1,y1,x2,y2);}
+      function chk(need){if(y+need>280){doc.addPage();y=M;pageHdr();}}
+      function pageHdr(){doc.setFillColor(...gold);doc.rect(M,M,CW,0.8,'F');y=M+6;sf(true,9);sc(gold);doc.text('LUXCOSMETIKS — DOSSIER DE FABRICATION',M,y);sf(false,8);sc(grey);doc.text(dossier.num+' | '+dossier.ref+' — '+edpLabel(dossier.ref)+' | '+dossier.lot,M,y+5);doc.text(new Date().toLocaleDateString('fr-FR'),W-M,y,{align:'right'});y=M+18;line(M,y,W-M,y,[220,215,200],0.5);y+=6;}
+      function docTitle(title,sub){chk(18);doc.setFillColor(...lg);doc.rect(M,y,CW,10,'F');sf(true,13);sc(black);doc.text(title,M+3,y+7);if(sub){sf(false,9);sc(grey);doc.text(sub,W-M-3,y+7,{align:'right'});}y+=14;}
+      function secTitle(t){chk(12);sf(true,10);sc(gold);doc.text(t.toUpperCase(),M,y);line(M,y+1.5,W-M,y+1.5,gold,0.4);y+=7;}
+      function fieldRow(pairs){chk(8);const fw=CW/pairs.length;pairs.forEach(([lbl,val],i)=>{const x=M+i*fw;sf(true,8);sc(grey);doc.text(lbl+':',x,y);sf(false,10);sc(black);doc.text(String(val||'—').substring(0,Math.floor(fw/2)),x,y+5);});y+=10;}
+      function tblHdr(cols,ws){chk(10);doc.setFillColor(...lg);doc.rect(M,y,ws.reduce((a,b)=>a+b,0),7,'F');let x=M;cols.forEach((c,i)=>{sf(true,8);sc([80,60,20]);doc.text(c,x+1,y+5);x+=ws[i];});y+=7;}
+      function tblRow(vals,ws,shade){chk(8);if(shade){doc.setFillColor(252,250,245);doc.rect(M,y,ws.reduce((a,b)=>a+b,0),7,'F');}let x=M;vals.forEach((v,i)=>{sf(false,9);sc(black);doc.text(String(v||'—').substring(0,Math.floor(ws[i]/2.5)),x+1,y+5);x+=ws[i];});line(M,y+7,M+ws.reduce((a,b)=>a+b,0),y+7,[230,225,215],0.2);y+=7;}
+      function sigBlock(labels,vals){chk(25);const fw=CW/labels.length;labels.forEach((lbl,i)=>{const x=M+i*fw;doc.setDrawColor(200,195,180);doc.setLineWidth(0.3);doc.rect(x,y,fw-4,20);sf(true,8);sc(grey);doc.text(lbl,x+2,y+5);sf(false,9);sc(black);if(vals[i])doc.text(vals[i],x+2,y+12);line(x+2,y+17,x+fw-6,y+17,[180,175,165],0.3);sf(false,7);sc([180,175,165]);doc.text('SIGNATURE',x+2,y+19);});y+=24;}
+      // COVER
+      doc.setFillColor(250,248,244);doc.rect(0,0,210,297,'F');doc.setFillColor(...gold);doc.rect(0,0,210,4,'F');doc.rect(0,293,210,4,'F');
+      sf(true,32);sc(gold);doc.text('LUXCOSMETIKS',W/2,80,{align:'center'});sf(false,12);sc(grey);doc.text('SARL — CONAKRY, GUINÉE',W/2,90,{align:'center'});line(40,96,170,96,gold,0.8);sf(true,18);sc(black);doc.text('DOSSIER DE FABRICATION',W/2,112,{align:'center'});sf(false,13);sc(gold);doc.text(dossier.num,W/2,122,{align:'center'});
+      doc.setFillColor(245,242,235);doc.rect(40,135,130,70,'F');doc.setDrawColor(...gold);doc.setLineWidth(0.5);doc.rect(40,135,130,70,'S');
+      const info=[['Référence',dossier.ref+' — '+edpLabel(dossier.ref)],['N° Lot',dossier.lot],['Date',dossier.date?fmt(dossier.date):'—'],['Responsable',dossier.resp||'—'],['Statut',dossier.status==='open'?'Ouvert':'Clôturé'],['Conditionnements',(dossier.conds||[]).length+' format(s)']];
+      let iy=148;info.forEach(([k,v])=>{sf(true,9);sc(grey);doc.text(k+':',47,iy);sf(false,9);sc(black);doc.text(String(v),90,iy);iy+=9;});
+      sf(false,8);sc(grey);doc.text('Généré le '+new Date().toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}),W/2,280,{align:'center'});
+      // DOC 1: BORDEREAUX
+      const conds=dossier.conds||[];
+      doc.addPage();pageHdr();docTitle('1. BORDEREAUX ARTICLES DE CONDITIONNEMENT','FO-BC-001');
+      conds.forEach((c,i)=>{chk(30);secTitle('Conditionnement #'+(i+1)+' — Format: '+(c.format||'Non défini'));const bc=c.bc||{};fieldRow([['Date',bc.date?fmt(bc.date):'—'],['N° OF',bc.of||'—'],['Demandeur',bc.demandeur||'—']]);fieldRow([['Référence EDP',dossier.ref],['N° Lot',dossier.lot],['Qté',bc.qte||'—']]);if(bc.rows&&bc.rows.length){tblHdr(['Référence','Désignation','U/M','Qté Dem.','Qté Livrée','N° Lot Art.'],[25,50,15,20,20,25]);bc.rows.forEach((r,j)=>tblRow([r.ref,r.des,r.um,r.qdem,r.qliv,r.lot],[25,50,15,20,20,25],j%2===0));}chk(28);sigBlock(["Demandeur (Chef d'Atelier)",'Gestionnaire Stock'],[bc.sigChef||'',bc.sigStock||'']);});
+      // DOC 2: VRAC
+      doc.addPage();pageHdr();docTitle('2. BORDEREAU TRANSFERT VRAC','FO-BT-002');fieldRow([['Date',gv('bvDate')?fmt(gv('bvDate')):'—'],['N° OF',gv('bvOf')||'—'],['Heure',gv('bvHeure')||'—']]);fieldRow([['Référence EDP',dossier.ref],['N° Lot',dossier.lot],['Contenant',gv('bvCuve')||'—']]);fieldRow([['Qté Prévue',gv('bvQprev')||'—'],['Qté Réelle',gv('bvQreel')||'—'],['Unité',gv('bvUm')||'—'],['Écart',gv('bvEcart')||'—']]);chk(28);sigBlock(["Expéditeur (Chef d'Atelier)",'Réceptionnaire (Resp. Stock)'],[gv('sigBvChef')||'',gv('sigBvStock')||'']);
+      // DOC 3: CARTES POSTES
+      conds.forEach((c,i)=>{POSTES.forEach(p=>{doc.addPage();pageHdr();docTitle('3. CARTE POSTE — '+p.label,'Cond. #'+(i+1)+' — Format: '+(c.format||'?')+' | FO-SMQ-030');const dat=c.cp?.[p.key]||{};fieldRow([['Date',dat.date?fmt(dat.date):'—'],['H. Début',dat.debut||'—'],['H. Fin',dat.fin||'—'],['N° Machine',dat.machine||'—']]);fieldRow([['N° OF',dat.of||'—'],['Opérateur',dat.operateur||'—'],['Qté Prévue',dat.qprev||'—'],['Qté Réalisée',dat.qreel||'—']]);if(dat.rows&&dat.rows.length){secTitle('Articles Utilisés');tblHdr(['Référence','Désignation','U/M','N° Lot','Qté','Perte Av.','Perte Ap.'],[22,50,13,22,20,18,15]);dat.rows.forEach((r,j)=>tblRow([r.ref,r.des,r.um,r.lot,r.qte,r.pav,r.pap],[22,50,13,22,20,18,15],j%2===0));}chk(28);sigBlock(['Opérateur',"Responsable Unité (Chef d'Atelier)"],[dat.sigOp||'',dat.sigChef||'']);});});
+      // DOC 4: CONDITIONNEMENTS
+      conds.forEach((c,i)=>{doc.addPage();pageHdr();docTitle('4. FICHE DE CONDITIONNEMENT #'+(i+1),'Format: '+(c.format||'?')+' | FO-FC-004');fieldRow([['Format',c.format||'—'],['N° Lot PF',c.lotPF||'—'],['Date',c.date?fmt(c.date):'—']]);fieldRow([['Péremption',c.peremption?fmt(c.peremption):'—'],['Lot Dossier',dossier.lot],['Statut',c.done?'Terminée':'En cours']]);secTitle('Historique (depuis Cartes Postes)');tblHdr(['Poste','Date','H. Début','H. Fin','Qté','Opérateur','Statut'],[28,22,18,18,22,28,24]);POSTES.forEach(p=>{const d=c.cp?.[p.key]||{};if(d.date||d.qreel)tblRow([p.label,d.date?fmt(d.date):'—',d.debut||'—',d.fin||'—',d.qreel||'—',d.operateur||'—',d.done?'Terminé':'En cours'],[28,22,18,18,22,28,24]);});fieldRow([['Qté Planifiée',c.planifie||'—'],['Qté Produite',c.produit||'—'],['Qté Rejetée',c.rejete||'—'],['Rendement',c.rendement||'—']]);chk(28);sigBlock(['Responsable Conditionnement','Responsable Qualité'],[c.sigResp||'',c.sigQualite||'']);});
+      // DOC 5: COUT
+      doc.addPage();pageHdr();docTitle('5. FICHE DE COUT DE PRODUCTION','FO-CP-005');fieldRow([['Référence EDP',dossier.ref],['N° Lot',dossier.lot],['Qté Produite',gv('coutQte')||'—']]);secTitle('Synthese');doc.setFillColor(245,242,235);doc.rect(M,y,CW,12,'F');doc.setDrawColor(...gold);doc.setLineWidth(0.5);doc.rect(M,y,CW,12,'S');sf(true,12);sc(gold);doc.text('COUT TOTAL DE PRODUCTION',M+3,y+8);doc.text($('csTot')?.textContent||'—',W-M-3,y+8,{align:'right'});y+=16;sf(false,10);sc(grey);doc.text('Cout Unitaire: '+($('csUnit')?.textContent||'—'),M,y);y+=10;chk(28);sigBlock(['Responsable Production','Direction / Finance'],[gv('sigCoutResp')||'',gv('sigCoutDir')||'']);
+      // FOOTER
+      const totalPgs=doc.internal.getNumberOfPages();for(let p=1;p<=totalPgs;p++){doc.setPage(p);sf(false,7);sc(grey);doc.text('Page '+p+' / '+totalPgs,W/2,290,{align:'center'});doc.text('Luxcosmetiks SARL — Conakry, Guinée — Document Confidentiel',M,290);}
+      doc.save(dossier.num+'_Dossier_Fabrication.pdf');toast('PDF généré avec succès','ok');
+    }catch(e){toast('Erreur PDF: '+e.message,'err');console.error(e);}
+  },100);
+}
+
+// ─── INIT ───
+window.onload = function(){
+  txt('tdDate','');
+  // Check if Firebase config is set
+  if(false&&FIREBASE_CONFIG.apiKey==='VOTRE_API_KEY'){
+    hideSc('scLoading');
+    const msg='<div style="text-align:center;max-width:500px;padding:40px;">' +
+      '<div style="font-family:Cormorant Garamond,serif;font-size:32px;font-weight:700;color:var(--gold);letter-spacing:4px;margin-bottom:16px;">Luxcosmetiks</div>' +
+      '<div style="background:rgba(201,168,76,.1);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:left;">' +
+      '<div style="font-size:14px;color:var(--gold);font-weight:600;margin-bottom:12px;">Configuration Firebase requise</div>' +
+      '<div style="font-size:13px;color:var(--text);line-height:1.8;">1. Allez sur <strong>console.firebase.google.com</strong><br>' +
+      '2. Créez un projet "luxcosmetiks-df"<br>3. Activez Firestore et Authentication (Email/Password)<br>' +
+      '4. Copiez votre configuration Firebase dans le fichier HTML<br>' +
+      '5. Remplacez les valeurs <code style="color:var(--gold);">VOTRE_API_KEY</code> etc.<br>' +
+      '6. Créez votre premier compte admin dans Firebase Console → Authentication</div></div>' +
+      '<div style="margin-top:20px;font-size:12px;color:var(--muted);">Besoin d\'aide ? Contactez votre développeur.</div></div>';
+    document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;background:var(--dark);display:flex;align-items:center;justify-content:center;z-index:9999;">'+msg+'</div>');
+    return;
+  }
+  // Init cost tables
+  addCoutRow('coutMpTbody');addCoutRow('coutAcTbody');addMORow();
+  // Date
+  txt('tdDate',new Date().toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}));
+  // Firebase Auth state will handle the rest
+};
+</script>
+</body>
+</html>
